@@ -1,0 +1,92 @@
+Engine V2
+  PASS same items/sellers/p0 across difficulties
+  PASS modal: santai < normal < sadis
+  PASS patience: santai >= normal >= sadis
+  PASS difficulty changes outcome for same strategy (avg hemat santai 48.0 > normal 42.9 > sadis 17.9)
+  PASS seller strategy: walk-away callback rini 0.82 vs dodi 0.15
+  PASS Bu Wati: insult costs 3 patience
+  PASS Sadis: insult raises the price
+  PASS replay rejects unfinished / out-of-order moves
+  PASS AI line pack never changes the negotiation outcome
+Status
+  PASS FULL: ai + db
+  PASS NONE: neither
+  PASS DBONLY: db only
+  PASS AIONLY: ai only
+  PASS no API key or provider URL in shipped HTML
+AI lines
+  PASS first request: local fallback + retryAfter (generation in background)
+  PASS second request: AI pack for sum
+  PASS only one new generation per request (darto still local)
+  PASS lines with digits/nominal are dropped
+  PASS invalid line + unknown kind filtered
+  PASS provider call: bearer key from secret, model, max_tokens 700
+  PASS prompt carries no prices/player data
+  PASS cached pack: no extra provider call
+  PASS provider 500: graceful local fallback
+  PASS failed pack backs off (no retry within 60s)
+  PASS provider 429: local fallback
+  PASS non-JSON output: local fallback
+  PASS slow provider never blocks the request
+  PASS provider timeout (8s): local fallback
+  PASS rate limit: 2 provider calls in burst (<= 8/min), max concurrent 3 (<= 3)
+  PASS no secret: lines endpoint answers local
+Score + board
+  PASS session ticket issued
+  PASS too-fast submission rejected
+  PASS rude name (leet) rejected
+  PASS reserved name rejected
+  PASS markup name rejected
+  PASS ticket bound to its player
+  PASS valid run accepted, server replay pct 42 = client 42
+  PASS second entry same market ignored (first wins)
+  PASS forged/invalid moves rejected
+  PASS daily board sorted by pct: Bara 42, Joko 36, Sinta 33
+  PASS board marks own row + rank
+  PASS board never leaks player ids
+  PASS boards separated per difficulty
+  PASS yesterday (WIB) market accepted
+  PASS weekly board sums daily pct (73, 2 hari)
+  PASS old market not ranked
+  PASS no DB binding: board answers 503 no_db
+Duel API
+  PASS duel created
+  PASS guest sees host result + difficulty
+  PASS host cannot play own duel
+  PASS guest run must be the duel market
+  PASS verdict guest (host 16 vs guest 19)
+  PASS third player: duel_taken
+  PASS unknown duel 404
+UI online
+  PASS start shows honest online status
+  PASS ticket fetched in background
+  PASS online run reaches receipt
+  PASS score submitted from UI: Masuk papan: peringkat 2 dari 4 hari ini (Normal).
+  PASS result with rank fits one screen
+  PASS Tantang teman (online) copies a real duel link: ?duel=vydszam3
+  PASS board screen lists players + own position: Bara, Bara UI, Joko, Sinta
+  PASS weekly tab loads
+  PASS board fits one screen
+  PASS host UI: no console errors 
+  PASS duel invite banner: Bara UI nantang lo di pasar 23 Des 2026. Dia hemat 42%.
+  PASS ghost opponent shown after lapak: Modal dia Rp61.000. Lo bayar Rp79.000 di atas modal.Bara UI: deal Rp77.000, 2x nawar.
+  PASS ghost reveal fits
+  PASS duel verdict + per-lapak table: Lo kalah. Lo 0%, Bara UI 42%.
+  PASS rematch offered
+  PASS duel result fits one screen
+  PASS rematch result: send-back button
+  PASS rematch duel created with parent link
+  PASS guest UI: no console errors 
+  PASS host sees duel verdict: Lo menang. Lo 42%, Sinta 0%.
+UI degraded
+  PASS no bindings: honest status
+  PASS board explains it is not installed
+  PASS no bindings: challenge falls back to static link
+  PASS no AI: no dialog source label
+  PASS degraded UI: no console errors 
+  PASS db-only status
+  PASS ai-only status
+  PASS ai-only: rank button explains
+  PASS db-only/ai-only: no console errors 
+
+83 passed, 0 failed

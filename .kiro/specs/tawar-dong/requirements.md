@@ -1,4 +1,6 @@
-# Requirements: Tawar Dong — V1.1
+# Requirements: Tawar Dong — V2
+
+V2 (online): pedagang AI, duel, papan peringkat, strategi pedagang, tingkat kesulitan. Lihat `SPEC-delta-v2-online.md`. Game tetap harus jalan penuh tanpa server.
 
 V1.1 menambahkan preview link, bongkar modal, skor resmi sekali per pasar, teks share tanpa bocoran, streak, dan slot monetisasi nonaktif. Detail dan perubahan R12.1/R12.2/R12.4 ada di `SPEC-delta-v1.1.md`.
 

@@ -92,6 +92,8 @@ button:disabled{cursor:default;opacity:.55}
 #start-face svg{display:block;width:100%;height:auto}
 .peek .bubble{margin-bottom:clamp(14px,4vh,50px)}
 .start-actions{display:grid;gap:12px;width:min(100%,420px)}
+.start-side{display:grid;justify-items:center;gap:clamp(6px,1.1vh,12px);width:100%}
+@media (orientation:portrait) and (max-height:900px){#start-face{width:clamp(70px,11vh,120px)}.peek .bubble{margin-bottom:clamp(8px,2vh,24px)}}
 .records{font-size:clamp(16px,2.3vh,20px);opacity:.92;min-height:1.2em}
 .challenge{background:var(--struk);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:clamp(18px,2.6vh,22px);font-weight:800;
   border:3px solid var(--ink);transform:rotate(1deg);max-width:420px}
@@ -208,9 +210,13 @@ a.btn{text-decoration:underline;color:var(--putih)}
 /* ---------- toast, dialog, fx ---------- */
 #toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--struk);color:var(--ink);
   border:3px solid var(--ink);border-radius:12px;padding:10px 16px;font-weight:800;font-size:18px;z-index:20;max-width:90vw;text-align:center}
-#manual{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:30;padding:20px}
-#manual[hidden]{display:none}
-#manual .box{background:var(--struk);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:16px;display:grid;gap:10px;width:min(100%,440px)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:30;padding:20px}
+.dlg .box{background:var(--struk);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:16px;display:grid;gap:10px;width:min(100%,440px)}
+#name-dlg label{font-weight:800;font-size:20px}
+#name-input{font:600 22px var(--f-ui);padding:10px 12px;border:3px solid var(--ink);border-radius:10px;width:100%;-webkit-user-select:text;user-select:text;background:#fff;color:var(--ink)}
+#name-input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px #FFE14D}
+.err{color:var(--merah-tua);font-weight:800;min-height:1.2em}
+#name-dlg .btn-ghost{color:var(--ink)}
 #manual textarea{width:100%;height:120px;font:16px var(--f-mono);padding:8px;border:2px solid var(--ink);border-radius:8px;-webkit-user-select:text;user-select:text}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
 .coin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--emas);border:3px solid var(--ink);
@@ -218,6 +224,38 @@ a.btn{text-decoration:underline;color:var(--putih)}
 @keyframes coin{0%{transform:translate(0,0) rotate(0) scale(.6);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 140px)) rotate(var(--r)) scale(1);opacity:0}}
 #app.shake{animation:shake .38s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(5px)}30%,50%,70%{transform:translateX(-9px)}40%,60%{transform:translateX(9px)}}
+
+/* ---------- V2: tingkat, status, papan, duel ---------- */
+.diff-wrap{display:grid;gap:4px;justify-items:center;width:min(100%,420px)}
+.seg{display:flex;gap:8px;justify-content:center;width:100%}
+.seg button{flex:1;min-height:44px;border:3px solid var(--putih);border-radius:10px;font-weight:800;font-size:clamp(17px,2.4vh,21px);color:var(--putih);padding:0 6px}
+.seg button[aria-checked="true"],.seg button[aria-selected="true"]{background:var(--kardus);color:var(--ink);border-color:var(--ink);box-shadow:0 3px 0 var(--ink);transform:rotate(-1.5deg)}
+.seg button[data-diff="sadis"][aria-checked="true"],.seg button[data-diff="sadis"][aria-selected="true"]{background:var(--ink);color:var(--putih);border-color:var(--putih)}
+#diff-blurb{min-height:1.2em;font-size:clamp(14px,2vh,18px)}
+#btn-board{min-height:44px}
+.net{font-size:clamp(14px,2vh,17px)}
+.net[data-state="online"]::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#7CE38B;border:2px solid var(--ink);margin-right:6px;vertical-align:1px}
+.net[data-state="offline"]{opacity:.8}
+.chip{background:var(--struk);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:1px 8px;font-weight:800;font-size:clamp(14px,2vh,18px)}
+#hud-diff{background:var(--ink);color:var(--putih);border-color:var(--putih)}
+#seller-src{font-size:13px;opacity:.85}
+#scr-result.duel .sum-row,#scr-result.duel .struk .c+hr,#scr-result.duel #r-blurb,#scr-result.duel .pct-note{display:none}
+#reveal .ghost{display:block;margin-top:4px;padding-top:4px;border-top:2px dashed var(--ink)}
+#r-duel{list-style:none;background:var(--struk);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:6px 10px;font-family:var(--f-mono);font-size:clamp(12px,1.8vh,15px);display:grid;gap:2px}
+#r-duel li{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px}
+#r-duel li span+span{text-align:right}
+.res-links .btn-ghost{min-height:44px;font-size:clamp(16px,2.3vh,20px);padding:0 8px}
+.res-links{flex-wrap:nowrap}
+#r-rank{text-align:center;font-weight:800;font-size:clamp(15px,2.2vh,19px);line-height:1.15}
+#scr-board{grid-template-rows:auto minmax(0,1fr);justify-items:center}
+.board-top{width:100%;display:flex;justify-content:flex-start}
+.board-mid{display:grid;grid-template-rows:auto auto minmax(0,auto);align-content:start;gap:10px;width:min(100%,440px);min-height:0;max-height:100%}
+.board-paper{width:100%;display:flex;flex-direction:column;min-height:0;transform:rotate(-.6deg)}
+#board-list{list-style:none;overflow:auto;min-height:0;display:grid;align-content:start;gap:2px;touch-action:pan-y;overscroll-behavior:contain}
+#board-list li{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;padding:2px 0;border-bottom:1px dotted #999}
+#board-list li.me{font-weight:700;background:#FFE9A8}
+#board-list .rk{text-align:right}
+#board-msg:empty{display:none}
 
 /* ---------- landscape: dua kolom ---------- */
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
@@ -249,6 +287,14 @@ a.btn{text-decoration:underline;color:var(--putih)}
   #r-title{font-size:clamp(16px,4.4vh,30px)}
 }
 @media (orientation:landscape) and (max-height:430px){
+  .rule{font-size:16px;max-width:30ch}
+  #diff-blurb,#records{display:none}
+  .seg button{min-height:40px;font-size:17px}
+  .start-side{gap:5px !important}
+  .start-actions{gap:8px}
+  #btn-board{min-height:40px;font-size:17px}
+  .records{font-size:13px}
+  .start-top{position:absolute;top:4px;right:8px;width:auto}
   .scr{padding:8px 16px}
   :root{--gap:6px}
   .btn{min-height:44px;font-size:20px}
@@ -259,6 +305,8 @@ a.btn{text-decoration:underline;color:var(--putih)}
   .struk hr{margin:3px 0}
 }
 @media (orientation:portrait) and (max-height:700px){
+  .res-side .row2 .btn{min-height:44px}
+  .res-side{gap:7px}
   .peek{display:none}
   .struk hr{margin:4px 0}
   .struk h2{font-size:26px}
@@ -286,12 +334,22 @@ a.btn{text-decoration:underline;color:var(--putih)}
     <div class="start-side">
       <p class="rule">Pedagang buka harga. Lo tawar serendah mungkin. Jangan sampai diusir.</p>
       <p id="challenge" class="challenge" hidden></p>
+      <div class="diff-wrap">
+        <div id="diff" class="seg" role="radiogroup" aria-label="Tingkat kesulitan">
+          <button type="button" role="radio" data-diff="santai" aria-checked="false">Santai</button>
+          <button type="button" role="radio" data-diff="normal" aria-checked="true">Normal</button>
+          <button type="button" role="radio" data-diff="sadis" aria-checked="false">Sadis</button>
+        </div>
+        <p id="diff-blurb" class="records"></p>
+      </div>
       <div class="start-actions">
         <button id="btn-daily" class="btn btn-main" type="button">Masuk pasar hari ini</button>
         <button id="btn-free" class="btn btn-kardus" type="button">Main bebas</button>
       </div>
+      <button id="btn-board" class="btn btn-ghost" type="button">Papan peringkat</button>
       <p id="records" class="records"></p>
       <p id="next-market" class="records"></p>
+      <p id="net-status" class="records net" data-state="checking" role="status"></p>
       <p id="sponsor" class="records" hidden></p>
     </div>
   </section>
@@ -299,12 +357,12 @@ a.btn{text-decoration:underline;color:var(--putih)}
   <!-- PLAY -->
   <section id="scr-play" class="scr" hidden aria-label="Lapak">
     <div class="hud">
-      <span class="hud-left"><span id="hud-lapak">Lapak 1/3</span> <span id="hud-mode" hidden>Latihan</span></span>
+      <span class="hud-left"><span id="hud-lapak">Lapak 1/3</span> <span id="hud-mode" class="chip" hidden>Latihan</span><span id="hud-diff" class="chip" hidden></span></span>
       <div id="sabar" class="sabar" role="img" aria-label="Kesabaran"><span class="sabar-label" aria-hidden="true">Kesabaran</span><span id="sabar-pips" aria-hidden="true"></span></div>
       <button class="btn-sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Suara mati</span></button>
     </div>
     <div class="stage">
-      <div class="seller"><div id="face"></div><span id="seller-name"></span></div>
+      <div class="seller"><div id="face"></div><span id="seller-name"></span><span id="seller-src" hidden></span></div>
       <p id="bubble" class="bubble"></p>
     </div>
     <div class="deal">
@@ -345,22 +403,49 @@ a.btn{text-decoration:underline;color:var(--putih)}
       <p class="sum-row"><span>Dibayar</span><span id="r-paid"></span></p>
       <p class="sum-row b"><span>Hemat</span><span id="r-saved"></span></p>
       <strong id="r-pct"></strong>
-      <p class="c">hemat dari harga buka</p>
+      <p class="c pct-note">hemat dari harga buka</p>
       <hr>
       <p id="r-title"></p>
       <p id="r-blurb"></p>
     </article>
     <div class="res-side">
       <p id="r-mode" hidden></p>
-      <p id="r-vs" hidden></p>
+      <p id="r-vs" role="status" hidden></p>
+      <ul id="r-duel" hidden></ul>
       <button id="btn-share" class="btn btn-main" type="button">Bagikan struk</button>
       <button id="btn-challenge" class="btn btn-kardus" type="button">Tantang teman</button>
       <div class="row2">
         <button id="btn-again" class="btn" type="button">Pasar baru</button>
-        <button id="btn-retry" class="btn" type="button">Ulangi pasar ini</button>
+        <button id="btn-retry" class="btn" type="button">Latihan lagi</button>
       </div>
       <p id="r-next" hidden></p>
-      <div class="res-links"><button id="btn-home" class="btn btn-ghost" type="button">Ke depan pasar</button><a id="support" class="btn btn-ghost" target="_blank" rel="noopener" hidden></a></div>
+      <p id="r-rank" role="status" hidden></p>
+      <div class="res-links"><button id="btn-home" class="btn btn-ghost" type="button">Ke depan pasar</button><button id="btn-rank" class="btn btn-ghost" type="button" hidden>Masuk papan</button><a id="support" class="btn btn-ghost" target="_blank" rel="noopener" hidden></a></div>
+    </div>
+  </section>
+
+  <!-- BOARD -->
+  <section id="scr-board" class="scr" hidden aria-labelledby="board-h">
+    <div class="board-top">
+      <button id="btn-board-back" class="btn btn-ghost" type="button">Balik ke pasar</button>
+    </div>
+    <div class="board-mid">
+      <div id="board-scope" class="seg" role="tablist" aria-label="Periode">
+        <button type="button" role="tab" data-scope="daily" aria-selected="true">Harian</button>
+        <button type="button" role="tab" data-scope="weekly" aria-selected="false">Mingguan</button>
+      </div>
+      <div id="board-diff" class="seg" role="tablist" aria-label="Tingkat kesulitan">
+        <button type="button" role="tab" data-diff="santai" aria-selected="false">Santai</button>
+        <button type="button" role="tab" data-diff="normal" aria-selected="true">Normal</button>
+        <button type="button" role="tab" data-diff="sadis" aria-selected="false">Sadis</button>
+      </div>
+      <article class="struk board-paper">
+        <h2 id="board-h">Papan hari ini</h2>
+        <p id="board-msg" class="c" role="status"></p>
+        <ol id="board-list" class="scroll"></ol>
+        <hr>
+        <p id="board-me" class="c"></p>
+      </article>
     </div>
   </section>
 </div>
@@ -368,7 +453,15 @@ a.btn{text-decoration:underline;color:var(--putih)}
 <div id="fx" aria-hidden="true"></div>
 <p id="live" class="sr" aria-live="polite"></p>
 <p id="toast" role="status" hidden></p>
-<div id="manual" role="dialog" aria-modal="true" aria-labelledby="manual-h" hidden>
+<div id="name-dlg" class="dlg" role="dialog" aria-modal="true" aria-labelledby="name-why" hidden>
+  <div class="box">
+    <label id="name-why" for="name-input">Nama lo:</label>
+    <input id="name-input" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" placeholder="3–16 karakter">
+    <p id="name-err" class="err" role="alert"></p>
+    <div class="row2"><button id="name-cancel" class="btn btn-ghost" type="button">Batal</button><button id="name-ok" class="btn btn-main" type="button">Simpan</button></div>
+  </div>
+</div>
+<div id="manual" class="dlg" role="dialog" aria-modal="true" aria-labelledby="manual-h" hidden>
   <div class="box">
     <p id="manual-h"><strong>Salin manual</strong>. Browser lo nolak salin otomatis.</p>
     <textarea id="manual-text" readonly></textarea>
@@ -378,6 +471,7 @@ a.btn{text-decoration:underline;color:var(--putih)}
 
 <script>/*__CONFIG__*/</script>
 <script>/*__ENGINE__*/</script>
+<script>/*__NET__*/</script>
 <script>/*__ART__*/</script>
 <script>/*__AUDIO__*/</script>
 <script>/*__SHARE__*/</script>

@@ -39,7 +39,7 @@ Flow portrait-360x640
   PASS portrait-360x640 share PNG valid (133385 bytes)
   PASS portrait-360x640 retry same market
   PASS portrait-360x640 record shown on start after reload-free return
-  PASS portrait-360x640 free market code BT7BNP
+  PASS portrait-360x640 free market code B7TVEM
   PASS portrait-360x640 no console errors 
 Flow portrait-390x844
   PASS portrait-390x844 start fits one screen
@@ -64,7 +64,7 @@ Flow portrait-390x844
   PASS portrait-390x844 share PNG valid (133385 bytes)
   PASS portrait-390x844 retry same market
   PASS portrait-390x844 record shown on start after reload-free return
-  PASS portrait-390x844 free market code BRVHQ5
+  PASS portrait-390x844 free market code BTHSTH
   PASS portrait-390x844 no console errors 
 Flow landscape-640x360
   PASS landscape-640x360 start fits one screen
@@ -88,7 +88,7 @@ Flow landscape-640x360
   PASS landscape-640x360 share PNG valid (133385 bytes)
   PASS landscape-640x360 retry same market
   PASS landscape-640x360 record shown on start after reload-free return
-  PASS landscape-640x360 free market code BZG734
+  PASS landscape-640x360 free market code BRCU66
   PASS landscape-640x360 no console errors 
 Flow tablet-768x1024
   PASS tablet-768x1024 start fits one screen
@@ -112,7 +112,7 @@ Flow tablet-768x1024
   PASS tablet-768x1024 share PNG valid (133385 bytes)
   PASS tablet-768x1024 retry same market
   PASS tablet-768x1024 record shown on start after reload-free return
-  PASS tablet-768x1024 free market code BGZUPU
+  PASS tablet-768x1024 free market code BNVWRY
   PASS tablet-768x1024 no console errors 
 Flow desktop-1440x900
   PASS desktop-1440x900 start fits one screen
@@ -136,7 +136,7 @@ Flow desktop-1440x900
   PASS desktop-1440x900 share PNG valid (133385 bytes)
   PASS desktop-1440x900 retry same market
   PASS desktop-1440x900 record shown on start after reload-free return
-  PASS desktop-1440x900 free market code BDAZ8E
+  PASS desktop-1440x900 free market code BBM9C7
   PASS desktop-1440x900 no console errors 
 Challenge link
   PASS challenge banner shown
@@ -170,7 +170,7 @@ V1.1
   PASS reveal replaces slider, fits 
   PASS reveal after kicked: Modal dia Rp34.000. Tawaran terakhir lo Rp3.000, kurang Rp31.000.
   PASS on-screen receipt shows modal
-  PASS daily result shows countdown + streak: Pasar baru buka 08.36.11 lagi. Streak lo 1 hari.
+  PASS daily result shows countdown + streak: Pasar baru buka 05.16.24 lagi. Streak lo 1 hari.
   PASS official run has no practice label
   PASS result with countdown fits
   PASS share text multi-line: ["Tawar Dong, Pasar 22 Des 2026","Lapak 1 ■■■ deal, 1x nawar","Lapak 2 ✕ diusir","Lapak 3 ■■■■■■ deal, 1x nawar"]
@@ -196,7 +196,7 @@ V1.1
   PASS result with support link fits
   PASS sponsor line on start when configured
   PASS config slots: no console errors 
-  PASS index.html under 250 KB (177.8 KB)
+  PASS index.html under 250 KB (213.6 KB)
   PASS no external runtime requests in HTML
 
 190 passed, 0 failed

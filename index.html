@@ -94,6 +94,8 @@ button:disabled{cursor:default;opacity:.55}
 #start-face svg{display:block;width:100%;height:auto}
 .peek .bubble{margin-bottom:clamp(14px,4vh,50px)}
 .start-actions{display:grid;gap:12px;width:min(100%,420px)}
+.start-side{display:grid;justify-items:center;gap:clamp(6px,1.1vh,12px);width:100%}
+@media (orientation:portrait) and (max-height:900px){#start-face{width:clamp(70px,11vh,120px)}.peek .bubble{margin-bottom:clamp(8px,2vh,24px)}}
 .records{font-size:clamp(16px,2.3vh,20px);opacity:.92;min-height:1.2em}
 .challenge{background:var(--struk);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:clamp(18px,2.6vh,22px);font-weight:800;
   border:3px solid var(--ink);transform:rotate(1deg);max-width:420px}
@@ -210,9 +212,13 @@ a.btn{text-decoration:underline;color:var(--putih)}
 /* ---------- toast, dialog, fx ---------- */
 #toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--struk);color:var(--ink);
   border:3px solid var(--ink);border-radius:12px;padding:10px 16px;font-weight:800;font-size:18px;z-index:20;max-width:90vw;text-align:center}
-#manual{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:30;padding:20px}
-#manual[hidden]{display:none}
-#manual .box{background:var(--struk);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:16px;display:grid;gap:10px;width:min(100%,440px)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:30;padding:20px}
+.dlg .box{background:var(--struk);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:16px;display:grid;gap:10px;width:min(100%,440px)}
+#name-dlg label{font-weight:800;font-size:20px}
+#name-input{font:600 22px var(--f-ui);padding:10px 12px;border:3px solid var(--ink);border-radius:10px;width:100%;-webkit-user-select:text;user-select:text;background:#fff;color:var(--ink)}
+#name-input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px #FFE14D}
+.err{color:var(--merah-tua);font-weight:800;min-height:1.2em}
+#name-dlg .btn-ghost{color:var(--ink)}
 #manual textarea{width:100%;height:120px;font:16px var(--f-mono);padding:8px;border:2px solid var(--ink);border-radius:8px;-webkit-user-select:text;user-select:text}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
 .coin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--emas);border:3px solid var(--ink);
@@ -220,6 +226,38 @@ a.btn{text-decoration:underline;color:var(--putih)}
 @keyframes coin{0%{transform:translate(0,0) rotate(0) scale(.6);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 140px)) rotate(var(--r)) scale(1);opacity:0}}
 #app.shake{animation:shake .38s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(5px)}30%,50%,70%{transform:translateX(-9px)}40%,60%{transform:translateX(9px)}}
+
+/* ---------- V2: tingkat, status, papan, duel ---------- */
+.diff-wrap{display:grid;gap:4px;justify-items:center;width:min(100%,420px)}
+.seg{display:flex;gap:8px;justify-content:center;width:100%}
+.seg button{flex:1;min-height:44px;border:3px solid var(--putih);border-radius:10px;font-weight:800;font-size:clamp(17px,2.4vh,21px);color:var(--putih);padding:0 6px}
+.seg button[aria-checked="true"],.seg button[aria-selected="true"]{background:var(--kardus);color:var(--ink);border-color:var(--ink);box-shadow:0 3px 0 var(--ink);transform:rotate(-1.5deg)}
+.seg button[data-diff="sadis"][aria-checked="true"],.seg button[data-diff="sadis"][aria-selected="true"]{background:var(--ink);color:var(--putih);border-color:var(--putih)}
+#diff-blurb{min-height:1.2em;font-size:clamp(14px,2vh,18px)}
+#btn-board{min-height:44px}
+.net{font-size:clamp(14px,2vh,17px)}
+.net[data-state="online"]::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#7CE38B;border:2px solid var(--ink);margin-right:6px;vertical-align:1px}
+.net[data-state="offline"]{opacity:.8}
+.chip{background:var(--struk);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:1px 8px;font-weight:800;font-size:clamp(14px,2vh,18px)}
+#hud-diff{background:var(--ink);color:var(--putih);border-color:var(--putih)}
+#seller-src{font-size:13px;opacity:.85}
+#scr-result.duel .sum-row,#scr-result.duel .struk .c+hr,#scr-result.duel #r-blurb,#scr-result.duel .pct-note{display:none}
+#reveal .ghost{display:block;margin-top:4px;padding-top:4px;border-top:2px dashed var(--ink)}
+#r-duel{list-style:none;background:var(--struk);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:6px 10px;font-family:var(--f-mono);font-size:clamp(12px,1.8vh,15px);display:grid;gap:2px}
+#r-duel li{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px}
+#r-duel li span+span{text-align:right}
+.res-links .btn-ghost{min-height:44px;font-size:clamp(16px,2.3vh,20px);padding:0 8px}
+.res-links{flex-wrap:nowrap}
+#r-rank{text-align:center;font-weight:800;font-size:clamp(15px,2.2vh,19px);line-height:1.15}
+#scr-board{grid-template-rows:auto minmax(0,1fr);justify-items:center}
+.board-top{width:100%;display:flex;justify-content:flex-start}
+.board-mid{display:grid;grid-template-rows:auto auto minmax(0,auto);align-content:start;gap:10px;width:min(100%,440px);min-height:0;max-height:100%}
+.board-paper{width:100%;display:flex;flex-direction:column;min-height:0;transform:rotate(-.6deg)}
+#board-list{list-style:none;overflow:auto;min-height:0;display:grid;align-content:start;gap:2px;touch-action:pan-y;overscroll-behavior:contain}
+#board-list li{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;padding:2px 0;border-bottom:1px dotted #999}
+#board-list li.me{font-weight:700;background:#FFE9A8}
+#board-list .rk{text-align:right}
+#board-msg:empty{display:none}
 
 /* ---------- landscape: dua kolom ---------- */
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
@@ -251,6 +289,14 @@ a.btn{text-decoration:underline;color:var(--putih)}
   #r-title{font-size:clamp(16px,4.4vh,30px)}
 }
 @media (orientation:landscape) and (max-height:430px){
+  .rule{font-size:16px;max-width:30ch}
+  #diff-blurb,#records{display:none}
+  .seg button{min-height:40px;font-size:17px}
+  .start-side{gap:5px !important}
+  .start-actions{gap:8px}
+  #btn-board{min-height:40px;font-size:17px}
+  .records{font-size:13px}
+  .start-top{position:absolute;top:4px;right:8px;width:auto}
   .scr{padding:8px 16px}
   :root{--gap:6px}
   .btn{min-height:44px;font-size:20px}
@@ -261,6 +307,8 @@ a.btn{text-decoration:underline;color:var(--putih)}
   .struk hr{margin:3px 0}
 }
 @media (orientation:portrait) and (max-height:700px){
+  .res-side .row2 .btn{min-height:44px}
+  .res-side{gap:7px}
   .peek{display:none}
   .struk hr{margin:4px 0}
   .struk h2{font-size:26px}
@@ -288,12 +336,22 @@ a.btn{text-decoration:underline;color:var(--putih)}
     <div class="start-side">
       <p class="rule">Pedagang buka harga. Lo tawar serendah mungkin. Jangan sampai diusir.</p>
       <p id="challenge" class="challenge" hidden></p>
+      <div class="diff-wrap">
+        <div id="diff" class="seg" role="radiogroup" aria-label="Tingkat kesulitan">
+          <button type="button" role="radio" data-diff="santai" aria-checked="false">Santai</button>
+          <button type="button" role="radio" data-diff="normal" aria-checked="true">Normal</button>
+          <button type="button" role="radio" data-diff="sadis" aria-checked="false">Sadis</button>
+        </div>
+        <p id="diff-blurb" class="records"></p>
+      </div>
       <div class="start-actions">
         <button id="btn-daily" class="btn btn-main" type="button">Masuk pasar hari ini</button>
         <button id="btn-free" class="btn btn-kardus" type="button">Main bebas</button>
       </div>
+      <button id="btn-board" class="btn btn-ghost" type="button">Papan peringkat</button>
       <p id="records" class="records"></p>
       <p id="next-market" class="records"></p>
+      <p id="net-status" class="records net" data-state="checking" role="status"></p>
       <p id="sponsor" class="records" hidden></p>
     </div>
   </section>
@@ -301,12 +359,12 @@ a.btn{text-decoration:underline;color:var(--putih)}
   <!-- PLAY -->
   <section id="scr-play" class="scr" hidden aria-label="Lapak">
     <div class="hud">
-      <span class="hud-left"><span id="hud-lapak">Lapak 1/3</span> <span id="hud-mode" hidden>Latihan</span></span>
+      <span class="hud-left"><span id="hud-lapak">Lapak 1/3</span> <span id="hud-mode" class="chip" hidden>Latihan</span><span id="hud-diff" class="chip" hidden></span></span>
       <div id="sabar" class="sabar" role="img" aria-label="Kesabaran"><span class="sabar-label" aria-hidden="true">Kesabaran</span><span id="sabar-pips" aria-hidden="true"></span></div>
       <button class="btn-sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Suara mati</span></button>
     </div>
     <div class="stage">
-      <div class="seller"><div id="face"></div><span id="seller-name"></span></div>
+      <div class="seller"><div id="face"></div><span id="seller-name"></span><span id="seller-src" hidden></span></div>
       <p id="bubble" class="bubble"></p>
     </div>
     <div class="deal">
@@ -347,22 +405,49 @@ a.btn{text-decoration:underline;color:var(--putih)}
       <p class="sum-row"><span>Dibayar</span><span id="r-paid"></span></p>
       <p class="sum-row b"><span>Hemat</span><span id="r-saved"></span></p>
       <strong id="r-pct"></strong>
-      <p class="c">hemat dari harga buka</p>
+      <p class="c pct-note">hemat dari harga buka</p>
       <hr>
       <p id="r-title"></p>
       <p id="r-blurb"></p>
     </article>
     <div class="res-side">
       <p id="r-mode" hidden></p>
-      <p id="r-vs" hidden></p>
+      <p id="r-vs" role="status" hidden></p>
+      <ul id="r-duel" hidden></ul>
       <button id="btn-share" class="btn btn-main" type="button">Bagikan struk</button>
       <button id="btn-challenge" class="btn btn-kardus" type="button">Tantang teman</button>
       <div class="row2">
         <button id="btn-again" class="btn" type="button">Pasar baru</button>
-        <button id="btn-retry" class="btn" type="button">Ulangi pasar ini</button>
+        <button id="btn-retry" class="btn" type="button">Latihan lagi</button>
       </div>
       <p id="r-next" hidden></p>
-      <div class="res-links"><button id="btn-home" class="btn btn-ghost" type="button">Ke depan pasar</button><a id="support" class="btn btn-ghost" target="_blank" rel="noopener" hidden></a></div>
+      <p id="r-rank" role="status" hidden></p>
+      <div class="res-links"><button id="btn-home" class="btn btn-ghost" type="button">Ke depan pasar</button><button id="btn-rank" class="btn btn-ghost" type="button" hidden>Masuk papan</button><a id="support" class="btn btn-ghost" target="_blank" rel="noopener" hidden></a></div>
+    </div>
+  </section>
+
+  <!-- BOARD -->
+  <section id="scr-board" class="scr" hidden aria-labelledby="board-h">
+    <div class="board-top">
+      <button id="btn-board-back" class="btn btn-ghost" type="button">Balik ke pasar</button>
+    </div>
+    <div class="board-mid">
+      <div id="board-scope" class="seg" role="tablist" aria-label="Periode">
+        <button type="button" role="tab" data-scope="daily" aria-selected="true">Harian</button>
+        <button type="button" role="tab" data-scope="weekly" aria-selected="false">Mingguan</button>
+      </div>
+      <div id="board-diff" class="seg" role="tablist" aria-label="Tingkat kesulitan">
+        <button type="button" role="tab" data-diff="santai" aria-selected="false">Santai</button>
+        <button type="button" role="tab" data-diff="normal" aria-selected="true">Normal</button>
+        <button type="button" role="tab" data-diff="sadis" aria-selected="false">Sadis</button>
+      </div>
+      <article class="struk board-paper">
+        <h2 id="board-h">Papan hari ini</h2>
+        <p id="board-msg" class="c" role="status"></p>
+        <ol id="board-list" class="scroll"></ol>
+        <hr>
+        <p id="board-me" class="c"></p>
+      </article>
     </div>
   </section>
 </div>
@@ -370,7 +455,15 @@ a.btn{text-decoration:underline;color:var(--putih)}
 <div id="fx" aria-hidden="true"></div>
 <p id="live" class="sr" aria-live="polite"></p>
 <p id="toast" role="status" hidden></p>
-<div id="manual" role="dialog" aria-modal="true" aria-labelledby="manual-h" hidden>
+<div id="name-dlg" class="dlg" role="dialog" aria-modal="true" aria-labelledby="name-why" hidden>
+  <div class="box">
+    <label id="name-why" for="name-input">Nama lo:</label>
+    <input id="name-input" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" placeholder="3–16 karakter">
+    <p id="name-err" class="err" role="alert"></p>
+    <div class="row2"><button id="name-cancel" class="btn btn-ghost" type="button">Batal</button><button id="name-ok" class="btn btn-main" type="button">Simpan</button></div>
+  </div>
+</div>
+<div id="manual" class="dlg" role="dialog" aria-modal="true" aria-labelledby="manual-h" hidden>
   <div class="box">
     <p id="manual-h"><strong>Salin manual</strong>. Browser lo nolak salin otomatis.</p>
     <textarea id="manual-text" readonly></textarea>
@@ -422,22 +515,34 @@ a.btn{text-decoration:underline;color:var(--putih)}
   const SELLERS = [
     { id: 'sum', name: 'Bu Sum', hat: 'kerudung', skin: '#C98B5E', cloth: '#2E8C6A', cloth2: '#7FC8A9',
       patience: 6, floor: [0.48, 0.58], insultK: 0.55, stub: 0.6, callback: 0.35, pitch: 1.15,
-      trait: 'sabar' },
+      maxDrop: 0.1, trait: 'sabar',
+      strategy: 'Sabar banget, turun pelan tapi rutin tiap ditawar.',
+      persona: 'Ibu-ibu Jawa umur 50-an, halus dan sabar. Manggil pembeli "Nak" atau "Kak". Sesekali pakai "monggo", "nggih", "lho", atau doa pendek. Nggak pernah kasar; kalau tersinggung, nyindir pelan sambil senyum.' },
     { id: 'dodi', name: 'Mas Dodi', hat: 'topi', skin: '#B97A4E', cloth: '#E6E1D3', cloth2: '#E5573F',
       patience: 4, floor: [0.36, 0.46], insultK: 0.8, stub: 0.55, callback: 0.15, pitch: 0.95,
-      trait: 'gengsian' },
+      maxDrop: 0.12, trait: 'gengsian',
+      strategy: 'Gampang tersinggung, turunnya dikit-dikit, jarang manggil balik.',
+      persona: 'Cowok umur 25-an, gengsian, yakin barangnya "original" dan premium. Ngomong santai Jakarta pakai "gue" untuk dirinya dan "Kak" ke pembeli, sesekali selip kata Inggris (literally, worth it, quality). Cepat tersinggung kalau barangnya diremehkan.' },
     { id: 'darto', name: 'Pak Darto', hat: 'kopiah', skin: '#A86A43', cloth: '#5B6B8C', cloth2: '#000',
       patience: 5, floor: [0.42, 0.52], insultK: 0.6, stub: 0.7, callback: 0.25, pitch: 0.75,
-      trait: 'irit bicara' },
+      dealBias: 0.2, trait: 'irit bicara',
+      strategy: 'Pelit turun, tapi langsung deal begitu tawaran masuk akal.',
+      persona: 'Bapak tua penjual yang irit bicara. Jawab sangat pendek, satu sampai lima kata, datar dan kering. Lucunya dari singkatnya, bukan dari lelucon. Nggak pernah pakai tanda seru.' },
     { id: 'rini', name: 'Mbak Rini', hat: 'rambut', skin: '#D9A074', cloth: '#E07AA0', cloth2: '#3A2418',
-      patience: 3, floor: [0.30, 0.40], insultK: 0.7, stub: 0.45, callback: 0.45, pitch: 1.3,
-      trait: 'drama' },
+      patience: 3, floor: [0.30, 0.40], insultK: 0.7, stub: 0.45, callback: 0.85, pitch: 1.3,
+      trait: 'drama',
+      strategy: 'Sabarnya tipis, tapi kalau ditinggal pergi hampir pasti manggil balik.',
+      persona: 'Mbak-mbak penjual yang dramatis kayak sinetron. Lebay, cerita hidup sedih yang absurd (kucing, cicilan, mantan), gampang "nangis" tapi juga gampang luluh. Pakai "aduh", "ya ampun", "Kak".' },
     { id: 'udin', name: 'Bang Udin', hat: 'bandana', skin: '#9E6440', cloth: '#F0C23B', cloth2: '#C7362B',
-      patience: 5, floor: [0.50, 0.60], insultK: 0.65, stub: 0.75, callback: 0.2, pitch: 0.9,
-      trait: 'jago jualan' },
+      patience: 5, floor: [0.42, 0.52], insultK: 0.65, stub: 0.82, stubFirst: 0.35, priceMul: 1.15, callback: 0.2, pitch: 0.9,
+      trait: 'jago jualan',
+      strategy: 'Harga bukanya dimahalin, potongan pertama gede, habis itu keras kepala.',
+      persona: 'Abang Betawi yang jago jualan dan ngerayu. Manggil pembeli "Bos", nyebut dirinya "aye", sesekali "ente". Banyak janji manis dan promo ngarang (bonus senyum, garansi seumur hidup), percaya diri dan riang.' },
     { id: 'wati', name: 'Bu Wati', hat: 'caping', skin: '#C08257', cloth: '#8B5FBF', cloth2: '#E8C46A',
       patience: 4, floor: [0.34, 0.44], insultK: 0.75, stub: 0.5, callback: 0.5, pitch: 1.05,
-      trait: 'baperan' }
+      insultCost: 3, warmth: 0.25, trait: 'baperan',
+      strategy: 'Dihina langsung baper (kesabaran -3), tapi cepat luluh kalau tawaran naik banyak.',
+      persona: 'Ibu Sunda yang baperan dan suka curhat dagangannya belum laku. Pakai "atuh", "euy", "teh" atau "a" sesekali, nada memelas. Gampang tersentuh kalau pembeli baik.' }
   ];
 
   const ITEMS = [
@@ -529,41 +634,81 @@ a.btn{text-decoration:underline;color:var(--putih)}
 
   const SELLER_LINES = {
     sum: {
-      open: ['{barang} ini {harga}, Kak. Ibu sendiri yang milih barangnya.'],
-      insult: ['Astaghfirullah, {tawar}. Ibu doain Kakak sabar ya.', 'Nak, Ibu juga punya cicilan.'],
-      kicked: ['Ibu udah sabar dari tadi, Kak. Sekarang Ibu tutup dulu ya.']
+      open: ['{barang} ini {harga}, Nak. Ibu sendiri yang milih barangnya.', 'Monggo, Kak. {barang}, {harga} saja.'],
+      counter: ['Wah, belum bisa, Nak. {harga} nggih?', 'Ibu turunin dikit ya. {harga}.', 'Pelan-pelan, Nak. {harga} dulu.'],
+      stuck: ['{harga} itu sudah mepet sekali, Nak. Ibu nggak bohong.'],
+      insult: ['Astaghfirullah, {tawar}. Ibu doain Kakak sabar ya.', 'Nak, Ibu juga punya cicilan lho.'],
+      lower: ['Lho, kok malah turun, Nak? Tadi {last}.'],
+      deal: ['Nggih, {tawar}. Semoga berkah, Nak.', 'Monggo dibawa. Laris, laris.'],
+      kicked: ['Ibu sudah sabar dari tadi, Nak. Sekarang Ibu tutup dulu ya.'],
+      left: ['Monggo, Nak. Hati-hati di jalan.']
     },
     dodi: {
-      open: ['{harga}. Ini barang bagus, Kak, bukan barang pasaran.'],
-      insult: ['{tawar}? Kak, saya jualan, bukan bagi-bagi sembako.', 'Barang saya punya harga diri, Kak.'],
-      kicked: ['Silakan cari yang lebih murah. Nggak bakal ada.']
+      open: ['{harga}. Ini original, Kak, bukan barang pasaran.', '{barang} quality, Kak. {harga}, worth it.'],
+      counter: ['{tawar}? Literally nggak masuk, Kak. {harga}.', 'Gue turunin dikit aja. {harga}, nggak lebih.', 'Ini bukan KW, Kak. {harga}.'],
+      stuck: ['{harga}. Gue nggak jual murah, sorry.'],
+      insult: ['{tawar}? Kak, gue jualan, bukan bagi-bagi sembako.', 'Barang gue punya harga diri, Kak.'],
+      lower: ['Kok turun? Kakak lagi ngetes gue?'],
+      deal: ['Oke {tawar}. Kakak ngerti barang bagus.', 'Deal. Jangan dijual lagi ya, ini limited.'],
+      kicked: ['Silakan cari yang lebih murah. Nggak bakal ada yang se-quality ini.'],
+      left: ['Ya udah. Rugi di Kakak, bukan di gue.']
     },
     darto: {
-      open: ['{harga}.'],
+      open: ['{harga}.', '{barang}. {harga}.'],
       counter: ['{harga}.', 'Hmm. {harga}.', 'Nggak. {harga}.'],
-      insult: ['...', 'Hah.'],
+      stuck: ['{harga}. Udah.'],
+      insult: ['...', 'Hah.', 'Pulang aja.'],
+      lower: ['Turun? Aneh.'],
+      repeat: ['Sama. Nggak.'],
       deal: ['Ya.', 'Ambil.'],
+      warn: ['Sekali lagi.'],
       kicked: ['Tutup.'],
       left: ['Ya.']
     },
     rini: {
       open: ['Aduh Kak, {barang} ini tinggal satu. {harga} aja, itu udah hampir rugi.'],
+      counter: ['Ya ampun Kak... {harga} deh, demi cicilan kucing saya.', 'Kak, saya kasih {harga}. Jangan bilang mantan saya.'],
+      stuck: ['{harga}, Kak. Lebih dari itu saya nangis di pojok pasar.'],
       insult: ['Ya ampun, {tawar}... saya mau nangis, Kak.', 'Kak, saya punya anak tiga. Kucing semua, tapi tetep anak.'],
-      kicked: ['Pergi! Eh, maksudnya, silakan lihat-lihat yang lain...']
+      deal: ['Oke, {tawar}! Aduh, saya terharu. Bungkus!'],
+      kicked: ['Pergi! Eh, maksudnya, silakan lihat-lihat yang lain...'],
+      cbCounter: ['Kak! Kak! Jangan tinggalin saya kayak mantan... {harga} deh!'],
+      cbFloor: ['Kakak tega banget... yaudah, {harga}. Terakhir, beneran.']
     },
     udin: {
-      open: ['Bos! {barang} {harga}. Ambil dua, saya kasih senyum.'],
-      counter: ['Bos, {harga}. Harga teman.', '{tawar}? Bos bercanda. {harga}, harga sahabat.', 'Buat Bos, {harga}. Biasanya nggak segini.'],
-      kicked: ['Bos, hari ini kita nggak jodoh. Besok lagi ya.']
+      open: ['Bos! {barang} {harga}. Ambil dua, aye kasih senyum.', 'Mari, Bos! {barang}, {harga}, garansi seumur hidup.'],
+      counter: ['Bos, {harga}. Harga temen.', '{tawar}? Bos bercanda. {harga}, harga sahabat.', 'Buat Bos, {harga}. Biasanya aye nggak kasih segini.'],
+      stuck: ['{harga}, Bos. Itu udah harga keluarga.'],
+      insult: ['Waduh Bos, ente mau beli apa mau ngerampok?'],
+      deal: ['Sip, {tawar}! Bos emang paling jago.', 'Deal, Bos! Besok mampir lagi ye.'],
+      kicked: ['Bos, hari ini kita nggak jodoh. Besok lagi ye.'],
+      left: ['Ya udah, Bos. Pintu aye selalu kebuka.']
     },
     wati: {
-      open: ['{harga}, Kak. Belum laku dari pagi, jangan sadis-sadis ya.'],
+      open: ['{harga}, Kak. Belum laku dari pagi, jangan sadis-sadis atuh.'],
+      counter: ['Aduh, {harga} atuh, Kak. Buat penglaris.', 'Ibu turunin, {harga}. Ibu belum makan siang euy.'],
+      stuck: ['{harga} mah udah mentok, Kak. Kasihan Ibu atuh.'],
       insult: ['Ibu sedih lho, Kak, ditawar {tawar}.', 'Kok tega, Kak...'],
+      deal: ['Alhamdulillah, {tawar}. Penglaris euy, makasih Kak.'],
+      kicked: ['Ibu mah udah, Kak. Hati Ibu udah nggak kuat.'],
       cbCounter: ['Kak, jangan ngambek... {harga} deh, buat penglaris.']
     }
   };
 
+  // Kalimat tambahan khusus Sadis: pedagang menaikkan harga setelah dihina.
+  LINES.insultUp = [
+    '{tawar}? Gara-gara Kakak, harganya naik jadi {harga}.',
+    'Ditawar segitu, saya malah naikin. {harga}.'
+  ];
+
+  // Paket dialog dari server (AI). Diisi klien lewat setPack(); tidak pernah memengaruhi hasil tawar.
+  const PACKS = {};
+  function setPack(id, pack) { if (pack && typeof pack === 'object') PACKS[id] = pack; }
+  function clearPacks() { Object.keys(PACKS).forEach((k) => delete PACKS[k]); }
+
   function pickLine(kind, seller, R) {
+    const ai = PACKS[seller.id] && PACKS[seller.id][kind];
+    if (ai && ai.length && R() < 0.75) return ai[Math.floor(R() * ai.length)];
     const own = SELLER_LINES[seller.id] && SELLER_LINES[seller.id][kind];
     const pool = own && (own.length > 1 || R() < 0.7) ? own : LINES[kind];
     return pool[Math.floor(R() * pool.length)];
@@ -572,8 +717,21 @@ a.btn{text-decoration:underline;color:var(--putih)}
     return tpl.replace(/\{(\w+)\}/g, (_, k) => (k === 'barang' ? v.barang : (v[k] != null ? rp(v[k]) : '')));
   }
 
+  // ---------- Tingkat kesulitan ----------
+  const DIFFS = {
+    santai: { label: 'Santai', patience: 1, floor: -0.05, insultMul: 0.85, deal: 0.10, stub: -0.05, callback: 0.15, sly: false,
+      blurb: 'Modal longgar, pedagang sabar.' },
+    normal: { label: 'Normal', patience: 0, floor: 0, insultMul: 1, deal: 0, stub: 0, callback: 0, sly: false,
+      blurb: 'Pasar biasa.' },
+    sadis: { label: 'Sadis', patience: -1, floor: 0.06, insultMul: 1.12, deal: -0.08, stub: 0.08, callback: -0.12, sly: true,
+      blurb: 'Modal rapat. Dihina, harga naik. Pedagang bisa bohong soal mentok.' }
+  };
+  const diffKey = (d) => (DIFFS[d] ? d : 'normal');
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
   // ---------- Pasar ----------
-  function makeMarket(code) {
+  function makeMarket(code, diff) {
+    const dk = diffKey(diff); const D = DIFFS[dk];
     const R = rng('market|' + code);
     const pick = (arr, n) => {
       const a = arr.slice(); const out = [];
@@ -584,10 +742,11 @@ a.btn{text-decoration:underline;color:var(--putih)}
     const sellers = pick(SELLERS, 3);
     return items.map((item, idx) => {
       const seller = sellers[idx];
-      const p0 = Math.max(10000, r5000(item.price[0] + R() * (item.price[1] - item.price[0])));
-      const ratio = seller.floor[0] + R() * (seller.floor[1] - seller.floor[0]);
+      const p0 = Math.max(10000, r5000((item.price[0] + R() * (item.price[1] - item.price[0])) * (seller.priceMul || 1)));
+      const ratio = clamp(seller.floor[0] + R() * (seller.floor[1] - seller.floor[0]) + D.floor, 0.2, 0.85);
       const floor = Math.max(1000, r1000(p0 * ratio));
-      return { code, idx, item, seller, p0, floor, insult: r1000(floor * seller.insultK), patienceMax: seller.patience };
+      return { code, diff: dk, idx, item, seller, p0, floor, insult: r1000(floor * clamp(seller.insultK * D.insultMul, 0.3, 0.92)),
+        patienceMax: Math.max(2, seller.patience + D.patience) };
     });
   }
 
@@ -612,6 +771,7 @@ a.btn{text-decoration:underline;color:var(--putih)}
     const last = n ? st.offers[n - 1] : null;
     const s = Object.assign({}, st, { offers: st.offers.concat(O) });
     const F = lapak.floor;
+    const S = lapak.seller; const D = DIFFS[lapak.diff || 'normal'];
     let kind = null;
 
     if (O >= st.ask) {
@@ -622,20 +782,27 @@ a.btn{text-decoration:underline;color:var(--putih)}
     } else if (last !== null && O === last) {
       kind = 'repeat'; s.patience -= 1;
     } else if (O < lapak.insult) {
-      kind = 'insult'; s.patience -= 2;
+      kind = 'insult'; s.patience -= (S.insultCost || 2);
+      if (D.sly) { s.ask = Math.min(lapak.p0, r1000(st.ask * 1.05)); if (s.ask > st.ask) kind = 'insultUp'; }
     } else {
       if (O >= F) {
         const r = st.ask > F ? (O - F) / (st.ask - F) : 1;
-        const p = 0.12 + 0.7 * Math.pow(r, 1.4);
+        // Bu Wati luluh kalau tawaran naik >= 10% harga buka dari tawaran sebelumnya
+        const warm = S.warmth && last !== null && O - last >= lapak.p0 * 0.1 ? S.warmth : 0;
+        const p = clamp(0.12 + D.deal + (S.dealBias || 0) + warm + 0.7 * Math.pow(r, 1.4), 0, 0.97);
         if (R() < p) { kind = 'deal'; s.outcome = 'deal'; s.paid = O; }
       }
       if (!kind) {
-        const na = Math.max(F, r1000(O + (st.ask - O) * lapak.seller.stub));
+        const stub = clamp((n === 0 && S.stubFirst != null ? S.stubFirst : S.stub) + D.stub, 0.2, 0.92);
+        let na = Math.max(F, r1000(O + (st.ask - O) * stub));
+        if (S.maxDrop) na = Math.max(na, st.ask - Math.max(1000, r1000(lapak.p0 * S.maxDrop)));
         if (O >= F && na - O <= 2000) {
           kind = 'deal'; s.outcome = 'deal'; s.paid = O;
         } else {
           s.patience -= 1; s.ask = Math.min(st.ask, na);
           kind = s.ask === F ? 'stuck' : 'counter';
+          // Sadis: pedagang ngaku mentok padahal masih bisa turun (hanya kata-kata)
+          if (D.sly && kind === 'counter' && s.ask - F <= lapak.p0 * 0.12) kind = 'stuck';
         }
       }
     }
@@ -660,7 +827,7 @@ a.btn{text-decoration:underline;color:var(--putih)}
       kind = 'cbDeal'; s.outcome = 'deal'; s.paid = last;
     } else if (n && last >= 0.9 * F) {
       kind = 'cbFloor'; s.ask = F; s.patience = Math.max(1, st.patience - 1);
-    } else if (st.walked === 0 && R() < lapak.seller.callback) {
+    } else if (st.walked === 0 && R() < clamp(lapak.seller.callback + DIFFS[lapak.diff || 'normal'].callback, 0, 0.95)) {
       kind = 'cbCounter'; s.ask = Math.max(F, r1000(st.ask - (st.ask - F) * 0.5));
       s.patience = Math.max(1, st.patience - 1);
     } else {
@@ -702,6 +869,33 @@ a.btn{text-decoration:underline;color:var(--putih)}
     else if (overpaid && pct < 25) t = { title: 'Donatur Pasar', blurb: 'Lo bayar lebih dari yang diminta. Ini sedekah, bukan belanja.' };
     else t = TITLES.find((x) => pct >= x.min);
     return { code: market[0].code, rows, totalP0, saved, paid, pct, fails, overpaid, title: t.title, blurb: t.blurb };
+  }
+
+  // ---------- Replay (dipakai server untuk validasi skor) ----------
+  // moves: [[lapakIdx, 'o', nominal] | [lapakIdx, 'w']]
+  function replay(code, diff, moves) {
+    if (!validCode(code)) return { ok: false, error: 'bad_code' };
+    if (!Array.isArray(moves) || moves.length < 3 || moves.length > 60) return { ok: false, error: 'bad_moves' };
+    const market = makeMarket(code, diff);
+    const states = market.map((l) => startLapak(l).state);
+    let i = 0;
+    for (const m of moves) {
+      if (!Array.isArray(m) || m[0] !== i || i > 2) return { ok: false, error: 'bad_order' };
+      const l = market[i]; const st = states[i];
+      let res;
+      if (m[1] === 'o') {
+        const v = m[2];
+        if (!Number.isInteger(v) || v < 1000 || v > l.p0 || v % 1000) return { ok: false, error: 'bad_offer' };
+        res = resolveOffer(l, st, v);
+      } else if (m[1] === 'w') {
+        if (!st.offers.length) return { ok: false, error: 'bad_walk' };
+        res = walkAway(l, st);
+      } else return { ok: false, error: 'bad_move' };
+      states[i] = res.state;
+      if (res.state.outcome) i++;
+    }
+    if (i !== 3) return { ok: false, error: 'unfinished' };
+    return { ok: true, market, states, summary: summarize(market, states) };
   }
 
   // ---------- Bongkar modal ----------
@@ -751,10 +945,90 @@ a.btn{text-decoration:underline;color:var(--putih)}
 
   root.TawarDong = root.TawarDong || {};
   root.TawarDong.engine = {
-    hash32, rng, rp, r1000, revealLine, shareLines, streak, dayKey, SELLERS, ITEMS, LINES, makeMarket, startLapak, resolveOffer, walkAway, summarize,
+    hash32, rng, rp, r1000, revealLine, shareLines, streak, dayKey, replay, setPack, clearPacks, DIFFS, diffKey, SELLER_LINES, SELLERS, ITEMS, LINES, makeMarket, startLapak, resolveOffer, walkAway, summarize,
     validCode, isDaily, isFree
   };
 })(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* Tawar Dong: klien API. Semua panggilan punya timeout dan gagal dengan sopan (game tetap jalan offline). */
+(function (root) {
+  'use strict';
+  const NET = { checked: false, online: false, ai: false, db: false };
+
+  function base() {
+    if (root.location.protocol === 'file:') return null;
+    return root.location.origin + '/api';
+  }
+
+  async function call(path, opt) {
+    const b = base(); if (!b) return { ok: false, status: 0, error: 'offline' };
+    const o = opt || {};
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    const to = ctl ? setTimeout(() => ctl.abort(), o.timeout || 6000) : null;
+    try {
+      const res = await fetch(b + path, {
+        method: o.body ? 'POST' : 'GET', signal: ctl && ctl.signal,
+        headers: o.body ? { 'content-type': 'application/json' } : undefined,
+        body: o.body ? JSON.stringify(o.body) : undefined, cache: 'no-store'
+      });
+      const txt = await res.text().catch(() => '');
+      let data = null; try { data = JSON.parse(txt); } catch (e) { data = null; }
+      if (data && typeof data !== 'object') data = null;
+      if (!data) return { ok: false, status: res.status, error: 'offline' };
+      return res.ok ? { ok: true, status: res.status, data } : { ok: false, status: res.status, error: data.error || 'server' };
+    } catch (e) {
+      return { ok: false, status: 0, error: 'offline' };
+    } finally { if (to) clearTimeout(to); }
+  }
+
+  async function status() {
+    const r = await call('/status', { timeout: 2500 });
+    NET.checked = true;
+    NET.online = !!(r.ok && r.data.online);
+    NET.ai = NET.online && !!r.data.ai;
+    NET.db = NET.online && !!r.data.db;
+    return NET;
+  }
+
+  function pid() {
+    const K = 'tawardong:pid';
+    try {
+      let v = root.localStorage.getItem(K);
+      if (!v || !/^[a-f0-9-]{16,40}$/.test(v)) {
+        v = root.crypto && root.crypto.randomUUID ? root.crypto.randomUUID()
+          : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+        root.localStorage.setItem(K, v);
+      }
+      return v;
+    } catch (e) { return null; }
+  }
+
+  // Ambil paket dialog AI; panggil onPack setiap ada paket baru. Coba ulang maksimal 2 kali sesuai retryAfter.
+  function lines(sellers, diff, onPack, tries) {
+    if (!NET.ai) return;
+    const left = tries == null ? 2 : tries;
+    call('/lines', { body: { sellers, diff }, timeout: 5000 }).then((r) => {
+      if (!r.ok) return;
+      const got = r.data.packs || {};
+      Object.keys(got).forEach((id) => onPack(id, got[id]));
+      const missing = sellers.filter((id) => !got[id]);
+      if (missing.length && r.data.retryAfter && left > 0) {
+        setTimeout(() => lines(missing, diff, onPack, left - 1), Math.min(30, r.data.retryAfter) * 1000);
+      }
+    });
+  }
+
+  root.TawarDong = root.TawarDong || {};
+  root.TawarDong.net = {
+    NET, status, pid, lines,
+    session: (code, diff) => call('/session', { body: { code, diff, pid: pid() } }),
+    score: (ticket, name, moves) => call('/score', { body: { ticket, pid: pid(), name, moves } }),
+    board: (scope, diff) => call(`/board?scope=${scope}&diff=${encodeURIComponent(diff)}&pid=${encodeURIComponent(pid() || '')}`),
+    duelCreate: (ticket, name, moves, parent) => call('/duel', { body: { ticket, pid: pid(), name, moves, parent } }),
+    duelGet: (id) => call(`/duel/${encodeURIComponent(id)}?pid=${encodeURIComponent(pid() || '')}`),
+    duelPlay: (id, ticket, name, moves) => call(`/duel/${encodeURIComponent(id)}`, { body: { ticket, pid: pid(), name, moves } })
+  };
+})(window);
 </script>
 <script>/* Tawar Dong — grafik prosedural (SVG string). Semua digambar dari kode. */
 (function (root) {
@@ -1071,16 +1345,19 @@ a.btn{text-decoration:underline;color:var(--putih)}
   root.TawarDong.share = { drawReceipt, sharePng, copyText };
 })(window);
 </script>
-<script>/* Tawar Dong — state machine, render DOM, input, storage, URL */
+<script>/* Tawar Dong: state machine, render DOM, input, storage, URL, fitur online */
 (function (root) {
   'use strict';
   const TD = root.TawarDong;
-  const E = TD.engine, ART = TD.art, SND = TD.audio, SH = TD.share;
+  const E = TD.engine, ART = TD.art, SND = TD.audio, SH = TD.share, API = TD.net;
   const CFG = TD.config || {};
+  const NET = API.NET;
   const $ = (s) => document.querySelector(s);
   const rp = E.rp;
   const reduced = () => root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const DIFF_ORDER = ['santai', 'normal', 'sadis'];
+  const dLabel = (d) => E.DIFFS[E.diffKey(d)].label;
 
   // ---------- storage ----------
   const KEY = 'tawardong:v1';
@@ -1089,30 +1366,34 @@ a.btn{text-decoration:underline;color:var(--putih)}
     write(d) { try { root.localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* tanpa simpan */ } }
   };
 
-  // ---------- skor resmi (percobaan pertama per pasar) ----------
+  // ---------- skor resmi (percobaan pertama per pasar per tingkat) ----------
   const MAX_RESULTS = 60;
-  function officialOf(code, d) {
+  const rk = (code, diff) => (E.diffKey(diff) === 'normal' ? code : code + '|' + E.diffKey(diff));
+  function officialOf(code, diff, d) {
+    if (diff && typeof diff === 'object') { d = diff; diff = 'normal'; }
     d = d || store.read();
-    const r = d.results && d.results[code];
+    const k = rk(code, diff || 'normal');
+    const r = d.results && d.results[k];
     if (r) return r;
-    if (d.daily && d.daily[code] != null) return { pct: d.daily[code], legacy: true }; // data V1
+    if (k === code && d.daily && d.daily[code] != null) return { pct: d.daily[code], legacy: true }; // data V1
     return null;
   }
   function saveOfficial(sum) {
     const d = store.read();
     d.results = d.results || {};
-    if (d.results[sum.code]) return;
-    d.results[sum.code] = Object.assign({}, sum, { at: Date.now() });
+    const k = rk(sum.code, sum.diff);
+    if (d.results[k]) return;
+    d.results[k] = Object.assign({}, sum, { at: Date.now() });
     const keys = Object.keys(d.results).sort((a, b) => d.results[a].at - d.results[b].at);
     while (keys.length > MAX_RESULTS) delete d.results[keys.shift()];
-    if (E.isDaily(sum.code)) { d.daily = d.daily || {}; d.daily[sum.code] = sum.pct; }
+    if (E.isDaily(sum.code) && k === sum.code) { d.daily = d.daily || {}; d.daily[sum.code] = sum.pct; }
     d.best = (!d.best || sum.pct > d.best.pct) ? { pct: sum.pct, code: sum.code } : d.best;
     store.write(d);
   }
   function dailyCodes(d) {
     d = d || store.read();
     const set = new Set(Object.keys(d.daily || {}));
-    Object.keys(d.results || {}).forEach((k) => { if (E.isDaily(k)) set.add(k); });
+    Object.keys(d.results || {}).forEach((k) => { const c = k.split('|')[0]; if (E.isDaily(c)) set.add(c); });
     return [...set];
   }
   function currentStreak() { return E.streak(dailyCodes()); }
@@ -1122,7 +1403,7 @@ a.btn{text-decoration:underline;color:var(--putih)}
     return `${pad(Math.floor(t / 3600))}.${pad(Math.floor((t % 3600) / 60))}.${pad(t % 60)}`;
   }
 
-  // ---------- kode pasar ----------
+  // ---------- kode pasar & URL ----------
   const pad = (n) => String(n).padStart(2, '0');
   function todayCode() { const d = new Date(); return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`; }
   function freeCode() {
@@ -1132,26 +1413,36 @@ a.btn{text-decoration:underline;color:var(--putih)}
     for (let i = 0; i < 5; i++) s += A[buf[i] % A.length];
     return s;
   }
-  function codeLabel(code) {
-    if (E.isDaily(code)) return `Pasar ${+code.slice(6)} ${BULAN[+code.slice(4, 6) - 1]} ${code.slice(0, 4)}`;
-    return `Pasar bebas #${code.slice(1)}`;
+  function codeLabel(code, diff) {
+    const base = E.isDaily(code) ? `Pasar ${+code.slice(6)} ${BULAN[+code.slice(4, 6) - 1]} ${code.slice(0, 4)}` : `Pasar bebas #${code.slice(1)}`;
+    return diff && E.diffKey(diff) !== 'normal' ? `${base}, ${dLabel(diff)}` : base;
   }
   function baseUrl() { return root.location.href.split('?')[0].split('#')[0]; }
-  function challengeUrl(code, pct) { return `${baseUrl()}?p=${code}&t=${pct}`; }
+  function challengeUrl(code, pct, diff) {
+    const d = E.diffKey(diff);
+    return `${baseUrl()}?p=${code}&t=${pct}` + (d !== 'normal' ? `&d=${d}` : '');
+  }
+  const duelUrl = (id) => `${baseUrl()}?duel=${id}`;
 
   // ---------- state ----------
   const G = {
-    screen: 'start', code: null, market: null, i: 0, states: [], phase: 'idle',
-    challenge: null, summary: null, official: null, practice: false, mood: 'netral', crossed: [], day: null
+    screen: 'start', code: null, diff: 'normal', market: null, i: 0, states: [], phase: 'idle',
+    challenge: null, summary: null, official: null, practice: false, mood: 'netral', crossed: [], day: null,
+    moves: [], ticket: null, ticketFor: null, lineSrc: {},
+    duelId: null, duelView: null, duelErr: null, duelPlaying: null, rematch: null, created: null,
+    board: { scope: 'daily', diff: 'normal' }
   };
 
-  function parseChallenge() {
+  function parseQuery() {
     const q = new URLSearchParams(root.location.search);
+    const duel = (q.get('duel') || '').toLowerCase();
+    if (/^[a-z0-9]{8}$/.test(duel)) G.duelId = duel;
     const p = (q.get('p') || '').toUpperCase(); const t = q.get('t');
     if (!E.validCode(p)) return null;
     const n = Number(t);
     if (t === null || !/^\d{1,3}$/.test(t) || n < 0 || n > 100) return null;
-    return { code: p, pct: n };
+    const d = (q.get('d') || 'normal').toLowerCase();
+    return { code: p, pct: n, diff: E.DIFFS[d] ? d : 'normal' };
   }
 
   // ---------- layar ----------
@@ -1178,31 +1469,72 @@ a.btn{text-decoration:underline;color:var(--putih)}
     $('#face').dataset.mood = m;
   }
 
+  // ---------- status online (jujur) ----------
+  function statusText() {
+    if (!NET.checked) return 'Ngecek koneksi ke pasar...';
+    if (!NET.online) return 'Offline: dialog lokal, skor cuma di HP lo.';
+    if (NET.ai && NET.db) return 'Online: pedagang AI + papan peringkat.';
+    if (NET.db) return 'Online: papan peringkat. Dialog pedagang lokal.';
+    if (NET.ai) return 'Online: pedagang AI. Papan peringkat belum dipasang.';
+    return 'Server ada, tapi fitur online belum dipasang. Dialog lokal.';
+  }
+  function renderNet() {
+    const el = $('#net-status'); el.textContent = statusText();
+    el.dataset.state = !NET.checked ? 'checking' : NET.online && (NET.ai || NET.db) ? 'online' : 'offline';
+  }
+
+  // ---------- tingkat kesulitan ----------
+  function renderDiff() {
+    document.querySelectorAll('#diff [role=radio]').forEach((b) => {
+      const on = b.dataset.diff === G.diff;
+      b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+    });
+    $('#diff-blurb').textContent = E.DIFFS[G.diff].blurb;
+  }
+  function setDiff(dk, focus) {
+    G.diff = E.diffKey(dk);
+    const d = store.read(); d.diff = G.diff; store.write(d);
+    renderDiff();
+    if (focus) { const b = document.querySelector(`#diff [data-diff=${G.diff}]`); if (b) b.focus(); }
+    if (G.screen === 'start') renderStart();
+  }
+
   // ---------- START ----------
   function renderStart() {
     const d = store.read();
     const today = todayCode();
     const ch = G.challenge;
     const banner = $('#challenge');
-    if (ch) {
+    const daily = $('#btn-daily'), free = $('#btn-free');
+    banner.hidden = true; G.startAction = null;
+    daily.textContent = 'Masuk pasar hari ini'; free.textContent = 'Main bebas';
+    const dv = G.duelView;
+    if (G.duelId && (dv || G.duelErr)) {
       banner.hidden = false;
-      banner.textContent = `Temen lo hemat ${ch.pct}% di ${codeLabel(ch.code).replace(/^P/, "p")}. Kalahin.`;
-      $('#btn-daily').textContent = 'Terima tantangan';
-      $('#btn-free').textContent = 'Pasar hari ini';
-    } else {
-      banner.hidden = true;
-      $('#btn-daily').textContent = 'Masuk pasar hari ini';
-      $('#btn-free').textContent = 'Main bebas';
+      if (G.duelErr === 'offline') banner.textContent = 'Link duel butuh koneksi ke server. Sekarang offline, jadi lo main pasar biasa dulu.';
+      else if (G.duelErr === 'no_db') banner.textContent = 'Duel belum dipasang di server ini.';
+      else if (G.duelErr) banner.textContent = 'Duel ini nggak ketemu. Mungkin link-nya kepotong.';
+      else if (dv.guest || dv.host.you) {
+        if (dv.guest) { banner.textContent = dv.host.you || dv.guest.you ? 'Duel lo udah ada hasilnya.' : `Duel ini udah dimainkan ${dv.guest.name}.`; daily.textContent = 'Lihat hasil duel'; G.startAction = 'duel-result'; }
+        else { banner.textContent = 'Duel lo belum diterima. Kirim link-nya ke teman.'; daily.textContent = 'Salin link duel'; G.startAction = 'duel-copy'; }
+      } else {
+        banner.textContent = `${dv.host.name} nantang lo di ${codeLabel(dv.code, dv.diff).replace(/^P/, 'p')}. Dia hemat ${dv.host.result.pct}%.`;
+        daily.textContent = 'Terima duel'; free.textContent = 'Pasar hari ini'; G.startAction = 'duel-play';
+      }
+    } else if (ch) {
+      banner.hidden = false;
+      banner.textContent = `Temen lo hemat ${ch.pct}% di ${codeLabel(ch.code, ch.diff).replace(/^P/, 'p')}. Kalahin.`;
+      daily.textContent = officialOf(ch.code, ch.diff, d) ? 'Lihat hasil lo vs temen' : 'Terima tantangan';
+      free.textContent = 'Pasar hari ini'; G.startAction = 'challenge';
     }
-    const offToday = officialOf(today, d);
-    if (!ch && offToday) $('#btn-daily').textContent = 'Lihat struk hari ini';
-    if (ch && officialOf(ch.code, d)) $('#btn-daily').textContent = 'Lihat hasil lo vs temen';
+    const offToday = officialOf(today, G.diff, d);
+    if (!G.startAction && offToday) daily.textContent = 'Lihat struk hari ini';
     const bits = [];
-    if (offToday) bits.push(`Pasar hari ini: hemat ${offToday.pct}%`);
+    if (offToday) bits.push(`Pasar hari ini (${dLabel(G.diff)}): hemat ${offToday.pct}%`);
     if (d.best) bits.push(`Rekor lo: ${d.best.pct}%`);
     $('#records').textContent = bits.join('. ') + (bits.length ? '.' : 'Belum ada rekor. Pasar menunggu.');
     G.day = today;
-    renderClock();
+    renderClock(); renderNet(); renderDiff();
     const sp = $('#sponsor');
     if (CFG.SPONSOR && CFG.SPONSOR.name) { sp.hidden = false; sp.textContent = `Pasar hari ini disponsori ${CFG.SPONSOR.name}`; } else sp.hidden = true;
     const s = E.SELLERS[E.hash32(today) % E.SELLERS.length];
@@ -1210,15 +1542,50 @@ a.btn{text-decoration:underline;color:var(--putih)}
     go('start');
   }
 
+  function onDaily() {
+    const a = G.startAction;
+    if (a === 'duel-play') { playDuel(); return; }
+    if (a === 'duel-result') { showDuelResult(G.duelView); return; }
+    if (a === 'duel-copy') { copyDuel(G.duelView.id); return; }
+    const code = a === 'challenge' ? G.challenge.code : todayCode();
+    const diff = a === 'challenge' ? G.challenge.diff : G.diff;
+    if (officialOf(code, diff)) showOfficial(code, diff); else startMarket(code, diff);
+  }
+  function onFree() {
+    if (G.startAction === 'challenge' || G.startAction === 'duel-play') { G.challenge = null; G.duelView = null; G.duelId = null; onDaily(); return; }
+    startMarket(freeCode(), G.diff);
+  }
+
   // ---------- PLAY ----------
-  function startMarket(code) {
-    G.code = code; G.market = E.makeMarket(code); G.i = 0; G.states = []; G.summary = null;
-    G.official = officialOf(code);
+  function startMarket(code, diff, opt) {
+    const o = opt || {};
+    G.code = code; G.diff = E.diffKey(diff || G.diff); G.market = E.makeMarket(code, G.diff); G.i = 0; G.states = []; G.summary = null;
+    G.official = officialOf(code, G.diff);
     G.practice = !!(G.official && G.official.rows); // data V1 tanpa baris boleh dimainkan resmi sekali lagi
+    G.moves = []; G.ticket = null; G.ticketFor = null; G.created = null;
+    G.duelPlaying = o.duel || null; if (!o.duel) G.duelView = null;
+    if (!o.rematch) G.rematch = null;
     $('#hud-mode').hidden = !G.practice;
+    const hd = $('#hud-diff'); hd.hidden = G.diff === 'normal'; hd.textContent = dLabel(G.diff);
+    // paket dialog AI: game tidak menunggu, paket dipakai mulai reaksi berikutnya
+    E.clearPacks(); G.lineSrc = {};
+    const ids = G.market.map((l) => l.seller.id);
+    API.lines(ids, G.diff, (id, pack) => { E.setPack(id, pack); G.lineSrc[id] = 'ai'; renderSrc(); });
+    // tiket sesi untuk validasi skor/duel di server
+    if (NET.db && !G.practice) {
+      const want = code + '|' + G.diff + '|' + Date.now(); G.ticketFor = want;
+      API.session(code, G.diff).then((r) => { if (r.ok && G.ticketFor === want) G.ticket = r.data.ticket; });
+    }
     SND.play.tap();
     go('play');
     startLapak();
+  }
+
+  function renderSrc() {
+    const el = $('#seller-src');
+    if (!NET.ai || G.screen !== 'play' || !G.market) { el.hidden = true; return; }
+    el.hidden = false;
+    el.textContent = G.lineSrc[G.market[G.i].seller.id] === 'ai' ? 'dialog AI' : 'dialog lokal';
   }
 
   function startLapak() {
@@ -1227,6 +1594,8 @@ a.btn{text-decoration:underline;color:var(--putih)}
     G.states[G.i] = r.state; G.phase = 'idle'; G.crossed = []; G.mood = null;
     $('#hud-lapak').textContent = `Lapak ${G.i + 1}/3`;
     $('#seller-name').textContent = l.seller.name;
+    $('#seller-name').title = l.seller.strategy || '';
+    renderSrc();
     $('#goods').innerHTML = ART.item(l.item.id);
     $('#tag-name').textContent = l.item.name;
     $('#stamp').hidden = true; $('#stamp').className = 'stamp';
@@ -1281,7 +1650,7 @@ a.btn{text-decoration:underline;color:var(--putih)}
   }
 
   const MOOD_OF = {
-    counter: 'netral', stuck: 'sedih', insult: 'marah', lower: 'curiga', repeat: 'curiga', deal: 'senang',
+    counter: 'netral', stuck: 'sedih', insult: 'marah', insultUp: 'marah', lower: 'curiga', repeat: 'curiga', deal: 'senang',
     overpaid: 'kaget', kicked: 'marah', cbDeal: 'senang', cbFloor: 'kaget', cbCounter: 'sedih', left: 'cuek'
   };
 
@@ -1291,7 +1660,9 @@ a.btn{text-decoration:underline;color:var(--putih)}
     if (st.outcome) return;
     if (kind === 'walk' && !st.offers.length) return;
     G.phase = 'reacting';
-    const res = kind === 'walk' ? E.walkAway(l, st) : E.resolveOffer(l, st, +$('#offer').value);
+    const O = +$('#offer').value;
+    const res = kind === 'walk' ? E.walkAway(l, st) : E.resolveOffer(l, st, O);
+    G.moves.push(kind === 'walk' ? [G.i, 'w'] : [G.i, 'o', Math.max(1000, E.r1000(O))]);
     SND.play.tap();
     $('#bubble').textContent = '...';
     $('#bubble').classList.add('thinking');
@@ -1305,12 +1676,19 @@ a.btn{text-decoration:underline;color:var(--putih)}
       renderTag(); renderPatience();
       $('#btn-pergi').hidden = false;
       const p = l.seller.pitch;
-      if (res.kind === 'insult' || res.kind === 'kicked') { shake(); SND.play.huff(p); }
+      if (res.kind === 'insult' || res.kind === 'insultUp' || res.kind === 'kicked') { shake(); SND.play.huff(p); }
       else if (res.kind === 'lower' || res.kind === 'repeat' || res.kind === 'overpaid' || res.kind === 'cbFloor') SND.play.huh(p);
       else if (res.kind !== 'deal' && res.kind !== 'cbDeal') SND.play.hmm(p);
       if (res.state.outcome) endLapak(res.state);
       else { G.phase = 'idle'; renderOffer(); }
     }, 380);
+  }
+
+  function ghostLine(i) {
+    const dv = G.duelPlaying; if (!dv) return '';
+    const r = dv.host.result.rows[i]; if (!r) return '';
+    const who = dv.host.name;
+    return r.paid != null ? `${who}: deal ${rp(r.paid)}, ${r.n}x nawar.` : `${who}: ${r.outcome === 'kicked' ? 'diusir' : 'ditinggal'}.`;
   }
 
   function endLapak(st) {
@@ -1329,7 +1707,9 @@ a.btn{text-decoration:underline;color:var(--putih)}
     if (!reduced()) { stamp.classList.add('slam'); setTimeout(() => SND.play.stamp(), 120); }
     $('#controls').classList.add('ended');
     const row = E.summarize([G.market[G.i]], [st]).rows[0];
-    $('#reveal').textContent = E.revealLine(row);
+    const rv = $('#reveal'); rv.textContent = E.revealLine(row);
+    const gl = ghostLine(G.i);
+    if (gl) { const sp = document.createElement('span'); sp.className = 'ghost'; sp.textContent = gl; rv.appendChild(sp); }
     $('#reveal').hidden = false;
     $('#offer').disabled = true; $('#btn-minus').disabled = true; $('#btn-plus').disabled = true;
     $('#btn-tawar').hidden = true; $('#btn-pergi').hidden = true;
@@ -1369,29 +1749,32 @@ a.btn{text-decoration:underline;color:var(--putih)}
 
   // ---------- RESULT ----------
   function showResult() {
-    const sum = E.summarize(G.market, G.states);
+    const sum = Object.assign(E.summarize(G.market, G.states), { diff: G.diff });
     if (!G.practice) saveOfficial(sum);
-    renderResult(sum, G.practice);
+    G.duelView = null;
+    renderResult(sum, G.practice, { fresh: true });
+    afterRun(sum);
   }
 
   // Struk resmi yang sudah tersimpan, tanpa main ulang (D3.3).
-  function showOfficial(code) {
-    const off = officialOf(code);
-    if (!off || off.legacy || !off.rows) { startMarket(code); return; }
-    G.code = code; G.market = E.makeMarket(code); G.official = off; G.practice = false;
-    renderResult(off, false);
+  function showOfficial(code, diff) {
+    const off = officialOf(code, diff);
+    if (!off || off.legacy || !off.rows) { startMarket(code, diff); return; }
+    G.code = code; G.diff = E.diffKey(diff); G.market = E.makeMarket(code, G.diff); G.official = off; G.practice = false;
+    G.ticket = null; G.duelPlaying = null; G.duelView = null; G.created = null;
+    renderResult(Object.assign({ diff: G.diff }, off), false, {});
   }
 
-  function renderResult(sum, practice) {
-    G.summary = sum;
-    if (!practice) G.official = officialOf(sum.code) || sum;
-    const off = G.official;
-
-    $('#r-label').textContent = codeLabel(sum.code);
+  function renderResult(sum, practice, opt) {
+    const o = opt || {};
+    G.summary = sum; G.fresh = !!o.fresh;
+    if (!practice && !o.duel) G.official = officialOf(sum.code, sum.diff) || sum;
+    const off = G.official || sum;
+    $('#r-label').textContent = codeLabel(sum.code, sum.diff);
     $('#r-rows').innerHTML = sum.rows.map((r) => {
       const st = r.paid != null ? rp(r.paid).slice(2) : (r.outcome === 'kicked' ? 'DIUSIR' : 'DITINGGAL');
       const modal = r.floor != null ? `, modal ${rp(r.floor).slice(2)}` : '';
-      return `<li><span>${r.name}</span><span>${rp(r.p0).slice(2)}</span><span class="who">${r.seller}${modal}</span><span class="${r.paid == null ? 'fail' : ''}">${st}</span></li>`;
+      return `<li><span>${esc(r.name)}</span><span>${rp(r.p0).slice(2)}</span><span class="who">${esc(r.seller)}${modal}</span><span class="${r.paid == null ? 'fail' : ''}">${st}</span></li>`;
     }).join('');
     $('#r-total').textContent = rp(sum.totalP0).slice(2);
     $('#r-paid').textContent = rp(sum.paid).slice(2);
@@ -1401,9 +1784,12 @@ a.btn{text-decoration:underline;color:var(--putih)}
     $('#r-blurb').textContent = sum.blurb;
     $('#r-mode').hidden = !practice;
     $('#r-mode').textContent = practice ? `Latihan, nggak dihitung. Skor resmi: ${off.pct}%.` : '';
-    const ch = G.challenge && G.challenge.code === sum.code ? G.challenge : null;
+    const ch = G.challenge && G.challenge.code === sum.code && G.challenge.diff === E.diffKey(sum.diff) ? G.challenge : null;
     const vs = $('#r-vs');
-    if (ch) {
+    $('#r-duel').hidden = true;
+    $('#scr-result').classList.toggle('duel', !!(o.duel || G.duelPlaying));
+    if (o.duel) renderDuelVs(o.duel);
+    else if (ch) {
       const my = off.pct;
       vs.hidden = false;
       vs.textContent = my > ch.pct ? `Lo ${my}%, temen lo ${ch.pct}%. Lo menang. Kirim balik.`
@@ -1411,7 +1797,15 @@ a.btn{text-decoration:underline;color:var(--putih)}
           : `Lo ${my}%, temen lo ${ch.pct}%. Kalah ${ch.pct - my} poin.`;
     } else vs.hidden = true;
     $('#btn-retry').textContent = 'Latihan lagi';
+    $('#btn-again').textContent = o.duel && o.duel.guest ? 'Rematch' : 'Pasar baru';
     $('#btn-share').textContent = practice ? 'Bagikan struk resmi' : 'Bagikan struk';
+    const opp = G.rematch ? G.rematch.name : null;
+    $('#btn-challenge').textContent = opp && o.fresh && !practice ? `Kirim rematch ke ${opp}` : 'Tantang teman';
+    $('#r-rank').hidden = true; $('#btn-rank').hidden = true;
+    if (!o.duel && !practice && E.isDaily(sum.code)) {
+      $('#btn-rank').hidden = false;
+      $('#btn-rank').textContent = 'Masuk papan';
+    }
     const sup = $('#support');
     if (CFG.SUPPORT_URL && /^https:\/\//.test(CFG.SUPPORT_URL)) { sup.hidden = false; sup.href = CFG.SUPPORT_URL; sup.textContent = CFG.SUPPORT_LABEL || 'Dukung pembuatnya'; }
     else sup.hidden = true;
@@ -1421,27 +1815,170 @@ a.btn{text-decoration:underline;color:var(--putih)}
     setTimeout(() => $('#btn-share').focus({ preventScroll: true }), 60);
   }
 
-  // Teks share selalu memakai skor resmi (D3.4) dan tanpa harga (D4).
-  function shareSummary() { const o = G.official; return o && o.rows ? o : G.summary; }
-  function shareText() {
-    const s = shareSummary();
-    const st = E.isDaily(s.code) ? currentStreak() : 0;
-    return E.shareLines(s, { label: codeLabel(s.code), streak: st, url: challengeUrl(s.code, s.pct) });
+  function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
+
+  // Setelah permainan selesai: kirim ke duel (kalau sedang duel), masukkan skor kalau nama sudah ada.
+  async function afterRun(sum) {
+    const d = store.read();
+    if (G.duelPlaying) {
+      const dv = G.duelPlaying;
+      $('#r-vs').hidden = false; $('#r-vs').textContent = `Ngirim hasil ke duel lawan ${dv.host.name}...`;
+      const ticket = await waitTicket();
+      if (!ticket) { $('#r-vs').textContent = 'Hasil duel nggak kekirim: sesi lo dimulai saat offline. Skor tetap tersimpan di HP.'; return; }
+      const r = await API.duelPlay(dv.id, ticket, d.name, G.moves);
+      if (r.ok) { G.duelView = r.data; renderDuelVs(r.data); G.duelPlaying = null; }
+      else $('#r-vs').textContent = duelError(r.error);
+      return;
+    }
+    if (!G.practice && E.isDaily(sum.code) && d.name && NET.db) submitScore(d.name);
   }
 
-  // Hitung mundur + streak (D5). Hanya diperbarui saat layar mulai atau struk harian tampil.
-  function renderClock() {
-    const st = currentStreak();
-    const txt = `Pasar baru buka ${untilMidnight()} lagi.` + (st >= 1 ? ` Streak lo ${st} hari.` : '');
-    $('#next-market').textContent = txt;
-    const showR = G.screen === 'result' && G.summary && E.isDaily(G.summary.code) && !G.practice;
-    $('#r-next').hidden = !showR;
-    if (showR) $('#r-next').textContent = txt;
+  function waitTicket() {
+    if (G.ticket) return Promise.resolve(G.ticket);
+    if (!G.ticketFor) return Promise.resolve(null);
+    return new Promise((res) => {
+      let n = 0; const t = setInterval(() => { if (G.ticket || ++n > 20) { clearInterval(t); res(G.ticket); } }, 150);
+    });
   }
-  function tickClock() {
-    if (G.screen !== 'start' && G.screen !== 'result') return;
-    if (G.screen === 'start' && G.day && G.day !== todayCode()) { renderStart(); return; }
-    renderClock();
+
+  function duelError(e) {
+    return ({
+      offline: 'Hasil duel nggak kekirim, koneksi putus. Skor tetap tersimpan di HP.',
+      duel_taken: 'Duel ini keburu dimainkan orang lain.', own_duel: 'Ini duel lo sendiri. Kirim link-nya ke teman.',
+      too_fast: 'Server nolak: mainnya kecepetan buat manusia.', no_db: 'Duel belum dipasang di server ini.',
+      bad_name: 'Nama belum diisi dengan benar.', rude_name: 'Nama itu nggak boleh dipakai.'
+    })[e] || 'Server nolak hasil duel ini.';
+  }
+
+  function renderDuelVs(dv) {
+    const vs = $('#r-vs'); vs.hidden = false;
+    $('#scr-result').classList.add('duel');
+    const me = dv.guest && dv.guest.you ? dv.guest : dv.host;
+    const them = me === dv.host ? dv.guest : dv.host;
+    if (!them) { vs.textContent = 'Nunggu lawan main. Kirim link duel-nya.'; return; }
+    const my = me.result.pct, th = them.result.pct;
+    const verdict = my > th ? 'Lo menang' : my < th ? 'Lo kalah' : 'Seri';
+    vs.textContent = `${verdict}. Lo ${my}%, ${them.name} ${th}%.`;
+    const list = $('#r-duel');
+    list.innerHTML = me.result.rows.map((r, i) => {
+      const t = them.result.rows[i];
+      const f = (x) => (x.paid != null ? rp(x.paid).slice(2) : x.outcome === 'kicked' ? 'diusir' : 'ditinggal');
+      return `<li><span>Lapak ${i + 1}</span><span>lo ${f(r)}</span><span>dia ${f(t)}</span></li>`;
+    }).join('');
+    list.hidden = false;
+    G.rematch = { parent: dv.id, name: them.name };
+    $('#btn-again').textContent = 'Rematch';
+  }
+
+  // ---------- nama pemain ----------
+  const NAME_RE = /^[A-Za-z0-9 ._-]{3,16}$/;
+  function askName(why) {
+    return new Promise((resolve) => {
+      const dlg = $('#name-dlg'), input = $('#name-input'), err = $('#name-err');
+      $('#name-why').textContent = why;
+      input.value = store.read().name || ''; err.textContent = '';
+      dlg.hidden = false; setTimeout(() => input.focus(), 30);
+      const done = (v) => { dlg.hidden = true; $('#name-ok').onclick = null; $('#name-cancel').onclick = null; input.onkeydown = null; resolve(v); };
+      const ok = () => {
+        const v = input.value.replace(/\s+/g, ' ').trim();
+        if (!NAME_RE.test(v) || !/[A-Za-z]/.test(v)) { err.textContent = '3–16 huruf, angka, spasi, titik, atau strip.'; return; }
+        const d = store.read(); d.name = v; store.write(d); done(v);
+      };
+      $('#name-ok').onclick = ok; $('#name-cancel').onclick = () => done(null);
+      input.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); ok(); } if (e.key === 'Escape') done(null); };
+    });
+  }
+
+  // ---------- papan peringkat ----------
+  async function submitScore(name) {
+    const el = $('#r-rank'); el.hidden = false; $('#btn-rank').hidden = true;
+    if (!NET.db) { el.textContent = NET.online ? 'Papan peringkat belum dipasang di server ini.' : 'Papan peringkat butuh koneksi. Sekarang offline.'; return; }
+    el.textContent = 'Nyetor skor ke papan...';
+    const ticket = await waitTicket();
+    if (!ticket) { el.textContent = 'Skor ini nggak bisa masuk papan: sesinya dimulai saat offline.'; return; }
+    const r = await API.score(ticket, name, G.moves);
+    if (r.ok) {
+      const x = r.data;
+      el.textContent = `${x.accepted ? 'Masuk papan' : 'Udah di papan'}: peringkat ${x.rank} dari ${x.total} hari ini (${dLabel(x.diff)}).`;
+    } else {
+      el.textContent = ({
+        rude_name: 'Nama itu nggak boleh dipakai di papan. Ganti nama.', bad_name: 'Namanya belum valid.',
+        not_ranked_market: 'Papan cuma buat pasar hari ini dan kemarin.', too_fast: 'Server nolak: mainnya kecepetan buat manusia.',
+        rate_limited: 'Kebanyakan kiriman. Coba sebentar lagi.', offline: 'Koneksi putus. Skor tetap aman di HP.'
+      })[r.error] || 'Server nolak skor ini.';
+      if (r.error === 'rude_name' || r.error === 'bad_name') { $('#btn-rank').hidden = false; $('#btn-rank').textContent = 'Ganti nama'; }
+    }
+  }
+  async function onRank() {
+    if (!NET.db) { $('#r-rank').hidden = false; $('#r-rank').textContent = NET.online ? 'Papan peringkat belum dipasang di server ini.' : 'Papan peringkat butuh koneksi. Sekarang offline.'; return; }
+    if (!G.ticket && !G.ticketFor) { $('#r-rank').hidden = false; $('#r-rank').textContent = 'Struk ini dibuka ulang, jadi nggak bisa disetor lagi.'; $('#btn-rank').hidden = true; return; }
+    const name = await askName('Nama lo di papan peringkat:');
+    if (name) submitScore(name);
+  }
+
+  async function showBoard() {
+    go('board');
+    G.board.diff = G.diff;
+    renderBoardTabs();
+    loadBoard();
+    setTimeout(() => $('#btn-board-back').focus({ preventScroll: true }), 30);
+  }
+  function renderBoardTabs() {
+    document.querySelectorAll('#board-scope [role=tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.scope === G.board.scope ? 'true' : 'false'));
+    document.querySelectorAll('#board-diff [role=tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.diff === G.board.diff ? 'true' : 'false'));
+  }
+  async function loadBoard() {
+    const list = $('#board-list'), msg = $('#board-msg'), me = $('#board-me');
+    list.innerHTML = ''; me.textContent = '';
+    $('#board-h').textContent = G.board.scope === 'daily' ? 'Papan hari ini' : 'Papan minggu ini';
+    if (!NET.checked) await API.status();
+    if (!NET.online) { msg.textContent = 'Papan peringkat butuh koneksi ke server. Sekarang offline.'; return; }
+    if (!NET.db) { msg.textContent = 'Papan peringkat belum dipasang di server ini.'; return; }
+    msg.textContent = 'Ngambil data dari pasar...';
+    const want = G.board.scope + G.board.diff;
+    const r = await API.board(G.board.scope, G.board.diff);
+    if (want !== G.board.scope + G.board.diff) return;
+    if (!r.ok) { msg.textContent = r.error === 'offline' ? 'Koneksi putus. Coba lagi nanti.' : 'Server lagi error. Coba lagi nanti.'; return; }
+    const rows = r.data.rows || [];
+    msg.textContent = rows.length ? (G.board.scope === 'weekly' ? 'Jumlah persen hemat Senin sampai Minggu.' : '') : 'Belum ada yang masuk. Jadi yang pertama.';
+    list.innerHTML = rows.map((x, i) => `<li class="${x.me ? 'me' : ''}"><span class="rk">${i + 1}</span><span class="nm"></span><span class="sc">${G.board.scope === 'daily' ? x.pct + '%' : x.total + ' (' + x.days + ' hari)'}</span></li>`).join('');
+    [...list.querySelectorAll('.nm')].forEach((el, i) => { el.textContent = rows[i].name; });
+    if (r.data.me) me.textContent = `Posisi lo: ${r.data.me.rank}.`;
+    else me.textContent = G.board.scope === 'daily' ? 'Lo belum masuk papan hari ini.' : 'Lo belum masuk papan minggu ini.';
+  }
+
+  // ---------- duel ----------
+  async function loadDuel() {
+    if (!G.duelId) return;
+    if (!NET.online) { G.duelErr = 'offline'; return; }
+    const r = await API.duelGet(G.duelId);
+    if (r.ok) { G.duelView = r.data; G.duelErr = null; } else G.duelErr = r.error || 'no_duel';
+  }
+  async function playDuel() {
+    const dv = G.duelView;
+    let name = store.read().name;
+    if (!name) { name = await askName(`Nama lo buat duel lawan ${dv.host.name}:`); if (!name) return; }
+    startMarket(dv.code, dv.diff, { duel: dv });
+  }
+  function showDuelResult(dv) {
+    const me = dv.guest && dv.guest.you ? dv.guest : dv.host.you ? dv.host : (dv.guest || dv.host);
+    G.code = dv.code; G.diff = dv.diff; G.market = E.makeMarket(dv.code, dv.diff); G.practice = false; G.ticket = null;
+    G.official = null; G.duelView = dv;
+    renderResult(Object.assign({ diff: dv.diff, code: dv.code }, me.result), false, { duel: dv });
+  }
+  async function copyDuel(id) {
+    const text = `Duel Tawar Dong, ${codeLabel(G.duelView ? G.duelView.code : G.code, G.duelView ? G.duelView.diff : G.diff)}.\nKalahin gw: ${duelUrl(id)}`;
+    const ok = await SH.copyText(text);
+    if (ok) toast('Link duel tersalin. Tempel di chat.'); else manual(text);
+  }
+
+  // ---------- berbagi ----------
+  // Teks share selalu memakai skor resmi (D3.4) dan tanpa harga (D4).
+  function shareSummary() { const o = G.official; return G.duelView ? G.summary : (o && o.rows ? Object.assign({ diff: G.diff }, o) : G.summary); }
+  function shareText(url) {
+    const s = shareSummary();
+    const st = E.isDaily(s.code) ? currentStreak() : 0;
+    return E.shareLines(s, { label: codeLabel(s.code, s.diff), streak: st, url: url || challengeUrl(s.code, s.pct, s.diff) });
   }
 
   let toastT;
@@ -1450,22 +1987,55 @@ a.btn{text-decoration:underline;color:var(--putih)}
     $('#live').textContent = msg;
     clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600);
   }
+  function manual(text) { $('#manual-text').value = text; $('#manual').hidden = false; $('#manual-text').select(); }
 
   async function doChallenge() {
-    const text = shareText();
+    // Online + permainan resmi barusan: bikin duel beneran. Selain itu: link tantangan statis.
+    const canDuel = NET.db && G.fresh && !G.practice && !G.duelView && (G.ticket || G.ticketFor);
+    let url = null;
+    if (canDuel) {
+      if (G.created) url = duelUrl(G.created);
+      else {
+        let name = store.read().name;
+        if (!name) name = await askName('Nama lo buat duel:');
+        if (name) {
+          const ticket = await waitTicket();
+          const r = ticket ? await API.duelCreate(ticket, name, G.moves, G.rematch && G.rematch.parent) : { ok: false, error: 'offline' };
+          if (r.ok) { G.created = r.data.id; url = duelUrl(r.data.id); }
+          else if (r.error === 'rude_name' || r.error === 'bad_name') { toast(duelError(r.error)); return; }
+        }
+      }
+    }
+    const text = shareText(url);
     const ok = await SH.copyText(text);
-    if (ok) toast('Link tantangan tersalin. Tempel di chat.');
-    else { $('#manual-text').value = text; $('#manual').hidden = false; $('#manual-text').select(); }
+    if (ok) toast(url ? 'Link duel tersalin. Tempel di chat.' : 'Link tantangan tersalin. Tempel di chat.');
+    else manual(text);
   }
   async function doShare() {
     const btn = $('#btn-share'); btn.disabled = true;
     try {
       const s = shareSummary();
-      const r = await SH.sharePng(s, { label: codeLabel(s.code), short: challengeUrl(s.code, s.pct).replace(/^https?:\/\//, '') }, shareText());
+      const url = G.created ? duelUrl(G.created) : challengeUrl(s.code, s.pct, s.diff);
+      const r = await SH.sharePng(s, { label: codeLabel(s.code, s.diff), short: url.replace(/^https?:\/\//, '') }, shareText(url));
       if (r === 'downloaded') toast('Struk tersimpan sebagai PNG.');
       else if (r === 'shared') toast('Struk terkirim.');
     } catch (e) { toast('Struk gagal dibuat. Coba lagi.'); }
     btn.disabled = false;
+  }
+
+  // Hitung mundur + streak (D5). Hanya diperbarui saat layar mulai atau struk harian tampil.
+  function renderClock() {
+    const st = currentStreak();
+    const txt = `Pasar baru buka ${untilMidnight()} lagi.` + (st >= 1 ? ` Streak lo ${st} hari.` : '');
+    $('#next-market').textContent = txt;
+    const showR = G.screen === 'result' && G.summary && E.isDaily(G.summary.code) && !G.practice && !G.duelView;
+    $('#r-next').hidden = !showR;
+    if (showR) $('#r-next').textContent = txt;
+  }
+  function tickClock() {
+    if (G.screen !== 'start' && G.screen !== 'result') return;
+    if (G.screen === 'start' && G.day && G.day !== todayCode()) { renderStart(); return; }
+    renderClock();
   }
 
   // ---------- input ----------
@@ -1497,21 +2067,43 @@ a.btn{text-decoration:underline;color:var(--putih)}
     });
   }
 
-  function bind() {
-    $('#btn-daily').addEventListener('click', () => {
-      const code = G.challenge ? G.challenge.code : todayCode();
-      if (officialOf(code)) showOfficial(code); else startMarket(code);
+  // radiogroup / tablist: panah kiri-kanan pindah pilihan
+  function bindRadios(sel, attr, onPick) {
+    const items = [...document.querySelectorAll(sel)];
+    items.forEach((b) => {
+      b.addEventListener('click', () => onPick(b.dataset[attr], false));
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault(); e.stopPropagation();
+        const i = items.indexOf(b) + (e.key === 'ArrowRight' ? 1 : -1);
+        const t = items[(i + items.length) % items.length];
+        onPick(t.dataset[attr], true); t.focus();
+      });
     });
-    $('#btn-free').addEventListener('click', () => startMarket(G.challenge ? todayCode() : freeCode()));
+  }
+
+  function bind() {
+    $('#btn-daily').addEventListener('click', onDaily);
+    $('#btn-free').addEventListener('click', onFree);
+    $('#btn-board').addEventListener('click', showBoard);
+    $('#btn-board-back').addEventListener('click', () => renderStart());
     $('#btn-tawar').addEventListener('click', () => act('offer'));
     $('#btn-pergi').addEventListener('click', () => act('walk'));
     $('#btn-next').addEventListener('click', next);
     $('#btn-share').addEventListener('click', doShare);
     $('#btn-challenge').addEventListener('click', doChallenge);
-    $('#btn-again').addEventListener('click', () => { G.challenge = null; startMarket(freeCode()); });
-    $('#btn-retry').addEventListener('click', () => startMarket(G.summary.code));
+    $('#btn-rank').addEventListener('click', onRank);
+    $('#btn-again').addEventListener('click', () => {
+      const rem = $('#btn-again').textContent === 'Rematch' && G.rematch;
+      G.challenge = null;
+      if (rem) startMarket(freeCode(), G.diff, { rematch: true }); else { G.rematch = null; startMarket(freeCode(), G.diff); }
+    });
+    $('#btn-retry').addEventListener('click', () => startMarket(G.summary.code, G.summary.diff || G.diff));
     $('#btn-home').addEventListener('click', () => renderStart());
     $('#manual-close').addEventListener('click', () => { $('#manual').hidden = true; });
+    bindRadios('#diff [role=radio]', 'diff', (d, f) => setDiff(d, f));
+    bindRadios('#board-scope [role=tab]', 'scope', (s) => { G.board.scope = s; renderBoardTabs(); loadBoard(); });
+    bindRadios('#board-diff [role=tab]', 'diff', (d) => { G.board.diff = d; renderBoardTabs(); loadBoard(); });
     const range = $('#offer');
     range.addEventListener('input', () => { renderOffer(); SND.play.tick(); });
     range.addEventListener('keydown', (e) => {
@@ -1525,6 +2117,7 @@ a.btn{text-decoration:underline;color:var(--putih)}
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' && e.target.type === 'text') return;
       const onBtn = tag === 'BUTTON' || tag === 'TEXTAREA';
       if (e.key === 'm' || e.key === 'M') { if (tag !== 'TEXTAREA') setSound(!SND.on); return; }
       if (G.screen !== 'play') return;
@@ -1552,21 +2145,24 @@ a.btn{text-decoration:underline;color:var(--putih)}
     // cegah gesture yang mengganggu (pull-to-refresh / scroll) di luar kontrol
     document.addEventListener('touchmove', (e) => {
       if (e.touches.length > 1) return; // pinch-zoom tetap boleh
-      if (!e.target.closest('input[type=range], textarea')) e.preventDefault();
+      if (!e.target.closest('input[type=range], textarea, .scroll')) e.preventDefault();
     }, { passive: false });
   }
 
-  function init() {
-    G.challenge = parseChallenge();
-    bind();
+  async function init() {
+    G.challenge = parseQuery();
     const d = store.read();
-    if (d.sound) setSound(true); else setSound(false);
-    // suara hanya boleh membuat AudioContext setelah gesture: set() di atas memanggil ctx() hanya bila on.
+    G.diff = G.challenge ? G.challenge.diff : E.diffKey(d.diff);
+    bind();
+    setSound(!!d.sound);
     renderStart();
     setInterval(tickClock, 1000);
+    await API.status();
+    if (G.duelId) await loadDuel();
+    if (G.screen === 'start') renderStart(); else renderNet();
   }
 
-  TD.app = { G, todayCode, codeLabel, challengeUrl, shareText, officialOf, currentStreak };
+  TD.app = { G, todayCode, codeLabel, challengeUrl, shareText, officialOf, currentStreak, renderStart };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })(window);
 </script>

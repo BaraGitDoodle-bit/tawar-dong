@@ -244,8 +244,7 @@ console.log('Challenge link');
 console.log('Keyboard');
 {
   const p = await page({ width: 1440, height: 900 });
-  await p.keyboard.press('Tab'); await p.keyboard.press('Tab');
-  const focused = await p.evaluate(() => document.activeElement.id);
+  let focused = ''; for (let k = 0; k < 8 && focused !== 'btn-daily'; k++) { await p.keyboard.press('Tab'); focused = await p.evaluate(() => document.activeElement.id); }
   ok(focused === 'btn-daily', 'tab reaches start button (' + focused + ')');
   await p.keyboard.press('Enter');
   let g = await G(p); ok(g.screen === 'play', 'enter starts market');

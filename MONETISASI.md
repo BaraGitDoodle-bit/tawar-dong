@@ -82,3 +82,23 @@ Belum bisa diukur tanpa backend: persentase pemain yang menyelesaikan 3 lapak, r
 3. Kejadian acak harian (hujan, tanggal tua, pedagang sebelah nimbrung) dari seed pasar.
 4. Koleksi gelar 0/11 di layar mulai.
 5. Persentil global harian, setelah anti-cheat skor dasar ada.
+
+## Pembaruan V2 (online)
+
+Yang berubah untuk monetisasi:
+- **Data retensi sekarang ada.** Tabel `scores` di D1 berisi satu baris per pemain per pasar harian. Retensi D1/D7 bisa dihitung langsung dengan query (pemain yang muncul di hari X dan X+1), tanpa analitik pihak ketiga.
+- **Duel = mesin distribusi.** Tiap duel yang diterima adalah satu pemain baru yang datang dari link. Pantau rasio `duels` yang punya `guest_pid` terhadap total duel (konversi undangan).
+- **Papan mingguan** memberi alasan main tiap hari, karena skornya jumlah 7 hari.
+- **Biaya AI tetap kecil.** Dialog dibuat per pedagang per tingkat per hari: maksimal 18 panggilan/hari, sekitar 1.200 token per panggilan, jadi sekitar 22 ribu token per hari berapa pun jumlah pemainnya. Kuota 100 juta token cukup bertahun-tahun pada pola ini.
+- **Sponsor lapak makin masuk akal.** Persona pedagang sudah jadi data di engine, jadi "pedagang tamu" bersponsor tinggal menambah satu entri pedagang (persona, strategi, wajah SVG) untuk hari tertentu.
+
+Metrik tambahan dari D1:
+
+| Metrik | Query kasar |
+|---|---|
+| Pemain aktif harian | `SELECT COUNT(DISTINCT pid) FROM scores WHERE code = ?` |
+| Retensi D1 | pemain di `code` hari ini yang juga ada di `code` kemarin |
+| Konversi duel | `SELECT COUNT(*) FILTER (WHERE guest_pid IS NOT NULL) * 1.0 / COUNT(*) FROM duels` |
+| Rematch | duel dengan `parent` tidak kosong |
+
+Ambang tahap di atas tetap berlaku, tapi sekarang ukurlah dengan pemain aktif harian dari D1, bukan cuma kunjungan.

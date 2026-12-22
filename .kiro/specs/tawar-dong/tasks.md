@@ -94,3 +94,16 @@ Semua task di atas sudah dikerjakan dan dicek dengan `node tests/e2e.mjs` (158 c
 - [x] 23. `og.png` + meta Open Graph/Twitter, `SITE_URL` di build
 - [x] 24. Slot donasi + sponsor di `src/config.js`, nonaktif saat kosong
 - [x] 25. Tes e2e V1.1 (190 cek lolos), screenshot `screenshots/v11-*`
+
+## V2 online (SPEC-delta-v2-online.md)
+
+- [x] 26. Spec delta V2: arsitektur, alur AI hemat token, D1 vs KV, versus asinkron
+- [x] 27. Engine: tingkat kesulitan, strategi per pedagang, persona, `replay()`, hook paket dialog
+- [x] 28. Server: `server/lib.js` (D1 + skema otomatis, batas laju per IP, filter nama, tiket + validasi replay)
+- [x] 29. Server: `server/ai.js` (paket per pedagang/tingkat/hari, cache D1 + Cache API, 8/menit, maks 3 bersamaan, timeout 8 detik, validasi kalimat)
+- [x] 30. Functions: status, lines, session, score, board, duel, duel/[id]
+- [x] 31. Klien: `net.js` (timeout, offline), status jujur, pilihan tingkat, label dialog AI/lokal
+- [x] 32. Papan peringkat harian/mingguan per tingkat + dialog nama
+- [x] 33. Duel: undangan, hantu lawan per lapak, vonis + tabel, rematch, hasil untuk pembuat
+- [x] 34. Build `dist/` + fallback `api/status` untuk hosting statis
+- [x] 35. Tes: e2e offline 190/190, online 83/83 (wrangler + D1 lokal + Megaseek palsu)
