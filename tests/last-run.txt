@@ -1,0 +1,169 @@
+Engine
+  PASS engine detSame
+  PASS engine detDiff
+  PASS engine detReact
+  PASS engine dealAtAsk
+  PASS engine overpaid
+  PASS engine insult
+  PASS engine lower
+  PASS engine repeat
+  PASS engine neverBelow
+  PASS engine everKicked
+  PASS engine kicked
+  PASS engine walkDeal
+  PASS engine walkFloor
+  PASS engine walkLeft
+  PASS engine scoreMono
+  PASS engine fail3
+  PASS engine codes
+  PASS engine: no console errors 
+Flow portrait-360x640
+  PASS portrait-360x640 start fits one screen
+  PASS portrait-360x640 embedded fonts loaded
+  PASS portrait-360x640 daily market started
+  PASS portrait-360x640 play fits one screen 
+  PASS portrait-360x640 lapak 1 deal reached (deal at 55000, offers 45000/50000/55000)
+  PASS portrait-360x640 stamp + next button shown
+  PASS portrait-360x640 ended state fits
+  PASS portrait-360x640 lapak 2 started
+  PASS portrait-360x640 insult costs 2 patience
+  PASS portrait-360x640 lapak 2 kicked out
+  PASS portrait-360x640 kicked stamp text
+  PASS portrait-360x640 walk-away button appears after first offer
+  PASS portrait-360x640 walk-away resolved: deal
+  PASS portrait-360x640 result screen
+  PASS portrait-360x640 result fits one screen
+  PASS portrait-360x640 receipt has 3 rows
+  PASS portrait-360x640 receipt pct + title: 33% Pembeli Lumayan Galak
+  PASS portrait-360x640 challenge link copied: ?p=20261222&t=33
+  PASS portrait-360x640 share PNG valid (133385 bytes)
+  PASS portrait-360x640 retry same market
+  PASS portrait-360x640 record shown on start after reload-free return
+  PASS portrait-360x640 free market code BMWS6V
+  PASS portrait-360x640 no console errors 
+Flow portrait-390x844
+  PASS portrait-390x844 start fits one screen
+  PASS portrait-390x844 embedded fonts loaded
+  PASS portrait-390x844 daily market started
+  PASS portrait-390x844 play fits one screen 
+  PASS portrait-390x844 lapak 1 deal reached (deal at 55000, offers 45000/50000/55000)
+  PASS portrait-390x844 stamp + next button shown
+  PASS portrait-390x844 ended state fits
+  PASS portrait-390x844 rotate keeps state and fits
+  PASS portrait-390x844 lapak 2 started
+  PASS portrait-390x844 insult costs 2 patience
+  PASS portrait-390x844 lapak 2 kicked out
+  PASS portrait-390x844 kicked stamp text
+  PASS portrait-390x844 walk-away button appears after first offer
+  PASS portrait-390x844 walk-away resolved: deal
+  PASS portrait-390x844 result screen
+  PASS portrait-390x844 result fits one screen
+  PASS portrait-390x844 receipt has 3 rows
+  PASS portrait-390x844 receipt pct + title: 33% Pembeli Lumayan Galak
+  PASS portrait-390x844 challenge link copied: ?p=20261222&t=33
+  PASS portrait-390x844 share PNG valid (133385 bytes)
+  PASS portrait-390x844 retry same market
+  PASS portrait-390x844 record shown on start after reload-free return
+  PASS portrait-390x844 free market code B7GEM6
+  PASS portrait-390x844 no console errors 
+Flow landscape-640x360
+  PASS landscape-640x360 start fits one screen
+  PASS landscape-640x360 embedded fonts loaded
+  PASS landscape-640x360 daily market started
+  PASS landscape-640x360 play fits one screen 
+  PASS landscape-640x360 lapak 1 deal reached (deal at 55000, offers 45000/50000/55000)
+  PASS landscape-640x360 stamp + next button shown
+  PASS landscape-640x360 ended state fits
+  PASS landscape-640x360 lapak 2 started
+  PASS landscape-640x360 insult costs 2 patience
+  PASS landscape-640x360 lapak 2 kicked out
+  PASS landscape-640x360 kicked stamp text
+  PASS landscape-640x360 walk-away button appears after first offer
+  PASS landscape-640x360 walk-away resolved: deal
+  PASS landscape-640x360 result screen
+  PASS landscape-640x360 result fits one screen
+  PASS landscape-640x360 receipt has 3 rows
+  PASS landscape-640x360 receipt pct + title: 33% Pembeli Lumayan Galak
+  PASS landscape-640x360 challenge link copied: ?p=20261222&t=33
+  PASS landscape-640x360 share PNG valid (133385 bytes)
+  PASS landscape-640x360 retry same market
+  PASS landscape-640x360 record shown on start after reload-free return
+  PASS landscape-640x360 free market code BDUU6G
+  PASS landscape-640x360 no console errors 
+Flow tablet-768x1024
+  PASS tablet-768x1024 start fits one screen
+  PASS tablet-768x1024 embedded fonts loaded
+  PASS tablet-768x1024 daily market started
+  PASS tablet-768x1024 play fits one screen 
+  PASS tablet-768x1024 lapak 1 deal reached (deal at 55000, offers 45000/50000/55000)
+  PASS tablet-768x1024 stamp + next button shown
+  PASS tablet-768x1024 ended state fits
+  PASS tablet-768x1024 lapak 2 started
+  PASS tablet-768x1024 insult costs 2 patience
+  PASS tablet-768x1024 lapak 2 kicked out
+  PASS tablet-768x1024 kicked stamp text
+  PASS tablet-768x1024 walk-away button appears after first offer
+  PASS tablet-768x1024 walk-away resolved: deal
+  PASS tablet-768x1024 result screen
+  PASS tablet-768x1024 result fits one screen
+  PASS tablet-768x1024 receipt has 3 rows
+  PASS tablet-768x1024 receipt pct + title: 33% Pembeli Lumayan Galak
+  PASS tablet-768x1024 challenge link copied: ?p=20261222&t=33
+  PASS tablet-768x1024 share PNG valid (133385 bytes)
+  PASS tablet-768x1024 retry same market
+  PASS tablet-768x1024 record shown on start after reload-free return
+  PASS tablet-768x1024 free market code BGVRUW
+  PASS tablet-768x1024 no console errors 
+Flow desktop-1440x900
+  PASS desktop-1440x900 start fits one screen
+  PASS desktop-1440x900 embedded fonts loaded
+  PASS desktop-1440x900 daily market started
+  PASS desktop-1440x900 play fits one screen 
+  PASS desktop-1440x900 lapak 1 deal reached (deal at 55000, offers 45000/50000/55000)
+  PASS desktop-1440x900 stamp + next button shown
+  PASS desktop-1440x900 ended state fits
+  PASS desktop-1440x900 lapak 2 started
+  PASS desktop-1440x900 insult costs 2 patience
+  PASS desktop-1440x900 lapak 2 kicked out
+  PASS desktop-1440x900 kicked stamp text
+  PASS desktop-1440x900 walk-away button appears after first offer
+  PASS desktop-1440x900 walk-away resolved: deal
+  PASS desktop-1440x900 result screen
+  PASS desktop-1440x900 result fits one screen
+  PASS desktop-1440x900 receipt has 3 rows
+  PASS desktop-1440x900 receipt pct + title: 33% Pembeli Lumayan Galak
+  PASS desktop-1440x900 challenge link copied: ?p=20261222&t=33
+  PASS desktop-1440x900 share PNG valid (133385 bytes)
+  PASS desktop-1440x900 retry same market
+  PASS desktop-1440x900 record shown on start after reload-free return
+  PASS desktop-1440x900 free market code BW6QSR
+  PASS desktop-1440x900 no console errors 
+Challenge link
+  PASS challenge banner shown
+  PASS primary button accepts challenge
+  PASS challenge plays market BTAWAR
+  PASS result compares with friend: Lo 0%, temen lo 40%. Kalah 40 poin. Ulangi pasar ini.
+  PASS same market on another device
+  PASS invalid params ignored
+  PASS challenge: no console errors
+Keyboard
+  PASS tab reaches start button (btn-daily)
+  PASS enter starts market
+  PASS arrow keys nudge offer
+  PASS PageUp adds 10.000
+  PASS lapak finished with keyboard only
+  PASS focus moves to next button
+  PASS visible focus ring
+  PASS M toggles sound on
+  PASS keyboard: no console errors 
+Reduced motion / storage / audio
+  PASS reduced motion: no stamp animation, no coins
+  PASS reduced motion: no errors
+  PASS blocked localStorage: playable without errors
+  PASS sound pref restored, no AudioContext before gesture
+  PASS AudioContext created after gesture
+  PASS audio: no errors 
+  PASS index.html under 250 KB (168.9 KB)
+  PASS no external runtime requests in HTML
+
+158 passed, 0 failed
