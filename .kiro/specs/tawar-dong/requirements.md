@@ -1,4 +1,6 @@
-# Requirements: Tawar Dong — V1
+# Requirements: Tawar Dong — V1.1
+
+V1.1 menambahkan preview link, bongkar modal, skor resmi sekali per pasar, teks share tanpa bocoran, streak, dan slot monetisasi nonaktif. Detail dan perubahan R12.1/R12.2/R12.4 ada di `SPEC-delta-v1.1.md`.
 
 Skill yang dipakai: `spec-driven-development` (requirements → design → tasks) dan `planning-and-task-breakdown` (urutan task + checkpoint). User meminta kerja otonom, jadi gate persetujuan manusia diganti dengan pencatatan asumsi di bawah.
 
@@ -118,7 +120,7 @@ Sebagai pemain nekat, gw mau bisa pura-pura pergi buat maksa harga.
 ### R12. Batasan teknis
 
 - R12.1 Deliverable utama satu `index.html` mandiri: CSS, JS, font, dan grafik di dalamnya. Tidak ada request jaringan saat runtime.
-- R12.2 Tanpa backend, tanpa API berbayar, tanpa analitik.
+- R12.2 Tanpa backend, tanpa API berbayar, tanpa analitik yang memakai cookie atau melacak individu (V1.1: Cloudflare Web Analytics dari dashboard diperbolehkan).
 - R12.3 Semua grafik prosedural (SVG/canvas dari kode). Tidak ada aset dari game lain.
 - R12.4 Ukuran `index.html` di bawah 250 KB.
 

@@ -82,3 +82,15 @@ Semua task di atas sudah dikerjakan dan dicek dengan `node tests/e2e.mjs` (158 c
 - Penanda harga minta di slider berupa garis putih tanpa label, dengan petunjuk teks di dua tawaran pertama lapak 1. Label di atas slider bertabrakan dengan teks petunjuk di layar 390 px.
 - Ukuran harga besar memakai `min(vh, vw)` supaya harga enam digit tidak melebarkan grid di layar sempit.
 - PageUp/PageDown juga bekerja saat fokus tidak di slider.
+
+## V1.1 (SPEC-delta-v1.1.md)
+
+- [x] 17. Spec delta V1.1 + MONETISASI.md
+- [x] 18. Engine: data baris (modal, sisa sabar, jumlah tawaran), `revealLine`, `shareLines`, `streak`
+- [x] 19. Bongkar modal di akhir lapak + modal di struk layar (tidak di PNG/teks)
+- [x] 20. Skor resmi sekali per pasar, mode latihan berlabel, "Lihat struk hari ini"
+- [x] 21. Teks tantangan multi-baris tanpa harga, selalu pakai skor resmi
+- [x] 22. Streak + hitung mundur di layar mulai dan struk harian
+- [x] 23. `og.png` + meta Open Graph/Twitter, `SITE_URL` di build
+- [x] 24. Slot donasi + sponsor di `src/config.js`, nonaktif saat kosong
+- [x] 25. Tes e2e V1.1 (190 cek lolos), screenshot `screenshots/v11-*`

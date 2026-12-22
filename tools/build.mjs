@@ -11,7 +11,10 @@ const fonts = [
   font('Barlow Condensed', 800, 'bc800.woff2'),
 ].join('\n');
 let html = src('index.src.html').toString();
-const parts = { FONTS: fonts, ENGINE: src('engine.js'), ART: src('art.js'), AUDIO: src('audio.js'), SHARE: src('share.js'), APP: src('app.js') };
+const parts = { FONTS: fonts, CONFIG: src('config.js'), ENGINE: src('engine.js'), ART: src('art.js'), AUDIO: src('audio.js'), SHARE: src('share.js'), APP: src('app.js') };
 for (const [k, v] of Object.entries(parts)) html = html.replace(`/*__${k}__*/`, () => String(v));
+// URL situs untuk meta Open Graph (harus absolut). Ganti lewat env SITE_URL bila domain berubah.
+const SITE = (process.env.SITE_URL || 'https://tawar-dong.pages.dev/').replace(/\/?$/, '/');
+html = html.split('__SITE__').join(SITE);
 writeFileSync(join(root, 'index.html'), html);
 console.log('index.html', (Buffer.byteLength(html) / 1024).toFixed(1) + ' KB');

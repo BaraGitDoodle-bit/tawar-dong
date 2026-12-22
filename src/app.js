@@ -3,6 +3,7 @@
   'use strict';
   const TD = root.TawarDong;
   const E = TD.engine, ART = TD.art, SND = TD.audio, SH = TD.share;
+  const CFG = TD.config || {};
   const $ = (s) => document.querySelector(s);
   const rp = E.rp;
   const reduced = () => root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,6 +15,39 @@
     read() { try { return JSON.parse(root.localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } },
     write(d) { try { root.localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* tanpa simpan */ } }
   };
+
+  // ---------- skor resmi (percobaan pertama per pasar) ----------
+  const MAX_RESULTS = 60;
+  function officialOf(code, d) {
+    d = d || store.read();
+    const r = d.results && d.results[code];
+    if (r) return r;
+    if (d.daily && d.daily[code] != null) return { pct: d.daily[code], legacy: true }; // data V1
+    return null;
+  }
+  function saveOfficial(sum) {
+    const d = store.read();
+    d.results = d.results || {};
+    if (d.results[sum.code]) return;
+    d.results[sum.code] = Object.assign({}, sum, { at: Date.now() });
+    const keys = Object.keys(d.results).sort((a, b) => d.results[a].at - d.results[b].at);
+    while (keys.length > MAX_RESULTS) delete d.results[keys.shift()];
+    if (E.isDaily(sum.code)) { d.daily = d.daily || {}; d.daily[sum.code] = sum.pct; }
+    d.best = (!d.best || sum.pct > d.best.pct) ? { pct: sum.pct, code: sum.code } : d.best;
+    store.write(d);
+  }
+  function dailyCodes(d) {
+    d = d || store.read();
+    const set = new Set(Object.keys(d.daily || {}));
+    Object.keys(d.results || {}).forEach((k) => { if (E.isDaily(k)) set.add(k); });
+    return [...set];
+  }
+  function currentStreak() { return E.streak(dailyCodes()); }
+  function untilMidnight() {
+    const now = new Date(); const m = new Date(now); m.setHours(24, 0, 0, 0);
+    const t = Math.max(0, Math.floor((m - now) / 1000));
+    return `${pad(Math.floor(t / 3600))}.${pad(Math.floor((t % 3600) / 60))}.${pad(t % 60)}`;
+  }
 
   // ---------- kode pasar ----------
   const pad = (n) => String(n).padStart(2, '0');
@@ -35,7 +69,7 @@
   // ---------- state ----------
   const G = {
     screen: 'start', code: null, market: null, i: 0, states: [], phase: 'idle',
-    challenge: null, summary: null, mood: 'netral', crossed: []
+    challenge: null, summary: null, official: null, practice: false, mood: 'netral', crossed: [], day: null
   };
 
   function parseChallenge() {
@@ -87,10 +121,17 @@
       $('#btn-daily').textContent = 'Masuk pasar hari ini';
       $('#btn-free').textContent = 'Main bebas';
     }
+    const offToday = officialOf(today, d);
+    if (!ch && offToday) $('#btn-daily').textContent = 'Lihat struk hari ini';
+    if (ch && officialOf(ch.code, d)) $('#btn-daily').textContent = 'Lihat hasil lo vs temen';
     const bits = [];
-    if (d.daily && d.daily[today] != null) bits.push(`Pasar hari ini: hemat ${d.daily[today]}%`);
+    if (offToday) bits.push(`Pasar hari ini: hemat ${offToday.pct}%`);
     if (d.best) bits.push(`Rekor lo: ${d.best.pct}%`);
     $('#records').textContent = bits.join('. ') + (bits.length ? '.' : 'Belum ada rekor. Pasar menunggu.');
+    G.day = today;
+    renderClock();
+    const sp = $('#sponsor');
+    if (CFG.SPONSOR && CFG.SPONSOR.name) { sp.hidden = false; sp.textContent = `Pasar hari ini disponsori ${CFG.SPONSOR.name}`; } else sp.hidden = true;
     const s = E.SELLERS[E.hash32(today) % E.SELLERS.length];
     $('#start-face').innerHTML = ART.face(s, 'senyum');
     go('start');
@@ -99,6 +140,9 @@
   // ---------- PLAY ----------
   function startMarket(code) {
     G.code = code; G.market = E.makeMarket(code); G.i = 0; G.states = []; G.summary = null;
+    G.official = officialOf(code);
+    G.practice = !!(G.official && G.official.rows); // data V1 tanpa baris boleh dimainkan resmi sekali lagi
+    $('#hud-mode').hidden = !G.practice;
     SND.play.tap();
     go('play');
     startLapak();
@@ -122,7 +166,12 @@
     $('#btn-pergi').hidden = true; $('#btn-pergi').disabled = false;
     renderTag(); renderOffer(); renderPatience();
     $('#face').classList.remove('enter'); void $('#face').offsetWidth; if (!reduced()) $('#face').classList.add('enter');
-    say(r.line, l.seller.id === 'darto' ? 'cuek' : 'senyum');
+    let line = r.line;
+    if (G.i === 0 && E.isDaily(G.code) && CFG.SPONSOR && CFG.SPONSOR.line) {
+      line = CFG.SPONSOR.line.replace('{harga}', rp(l.p0)).replace('{barang}', l.item.name);
+    }
+    say(line, l.seller.id === 'darto' ? 'cuek' : 'senyum');
+    $('#reveal').hidden = true;
     SND.play.hmm(l.seller.pitch);
   }
 
@@ -206,6 +255,9 @@
     stamp.hidden = false;
     if (!reduced()) { stamp.classList.add('slam'); setTimeout(() => SND.play.stamp(), 120); }
     $('#controls').classList.add('ended');
+    const row = E.summarize([G.market[G.i]], [st]).rows[0];
+    $('#reveal').textContent = E.revealLine(row);
+    $('#reveal').hidden = false;
     $('#offer').disabled = true; $('#btn-minus').disabled = true; $('#btn-plus').disabled = true;
     $('#btn-tawar').hidden = true; $('#btn-pergi').hidden = true;
     const next = $('#btn-next');
@@ -245,16 +297,28 @@
   // ---------- RESULT ----------
   function showResult() {
     const sum = E.summarize(G.market, G.states);
+    if (!G.practice) saveOfficial(sum);
+    renderResult(sum, G.practice);
+  }
+
+  // Struk resmi yang sudah tersimpan, tanpa main ulang (D3.3).
+  function showOfficial(code) {
+    const off = officialOf(code);
+    if (!off || off.legacy || !off.rows) { startMarket(code); return; }
+    G.code = code; G.market = E.makeMarket(code); G.official = off; G.practice = false;
+    renderResult(off, false);
+  }
+
+  function renderResult(sum, practice) {
     G.summary = sum;
-    const d = store.read();
-    d.best = (!d.best || sum.pct > d.best.pct) ? { pct: sum.pct, code: sum.code } : d.best;
-    if (E.isDaily(sum.code)) { d.daily = d.daily || {}; d.daily[sum.code] = Math.max(sum.pct, d.daily[sum.code] || 0); }
-    store.write(d);
+    if (!practice) G.official = officialOf(sum.code) || sum;
+    const off = G.official;
 
     $('#r-label').textContent = codeLabel(sum.code);
     $('#r-rows').innerHTML = sum.rows.map((r) => {
       const st = r.paid != null ? rp(r.paid).slice(2) : (r.outcome === 'kicked' ? 'DIUSIR' : 'DITINGGAL');
-      return `<li><span>${r.name}</span><span>${rp(r.p0).slice(2)}</span><span class="who">${r.seller}</span><span class="${r.paid == null ? 'fail' : ''}">${st}</span></li>`;
+      const modal = r.floor != null ? `, modal ${rp(r.floor).slice(2)}` : '';
+      return `<li><span>${r.name}</span><span>${rp(r.p0).slice(2)}</span><span class="who">${r.seller}${modal}</span><span class="${r.paid == null ? 'fail' : ''}">${st}</span></li>`;
     }).join('');
     $('#r-total').textContent = rp(sum.totalP0).slice(2);
     $('#r-paid').textContent = rp(sum.paid).slice(2);
@@ -262,22 +326,49 @@
     $('#r-pct').textContent = sum.pct + '%';
     $('#r-title').textContent = sum.title;
     $('#r-blurb').textContent = sum.blurb;
+    $('#r-mode').hidden = !practice;
+    $('#r-mode').textContent = practice ? `Latihan, nggak dihitung. Skor resmi: ${off.pct}%.` : '';
     const ch = G.challenge && G.challenge.code === sum.code ? G.challenge : null;
     const vs = $('#r-vs');
     if (ch) {
+      const my = off.pct;
       vs.hidden = false;
-      vs.textContent = sum.pct > ch.pct ? `Lo ${sum.pct}%, temen lo ${ch.pct}%. Lo menang. Kirim balik.`
-        : sum.pct === ch.pct ? `Seri, ${sum.pct}% lawan ${ch.pct}%. Ulangi buat menang.`
-          : `Lo ${sum.pct}%, temen lo ${ch.pct}%. Kalah ${ch.pct - sum.pct} poin. Ulangi pasar ini.`;
+      vs.textContent = my > ch.pct ? `Lo ${my}%, temen lo ${ch.pct}%. Lo menang. Kirim balik.`
+        : my === ch.pct ? `Seri, ${my}% lawan ${ch.pct}%.`
+          : `Lo ${my}%, temen lo ${ch.pct}%. Kalah ${ch.pct - my} poin.`;
     } else vs.hidden = true;
+    $('#btn-retry').textContent = 'Latihan lagi';
+    $('#btn-share').textContent = practice ? 'Bagikan struk resmi' : 'Bagikan struk';
+    const sup = $('#support');
+    if (CFG.SUPPORT_URL && /^https:\/\//.test(CFG.SUPPORT_URL)) { sup.hidden = false; sup.href = CFG.SUPPORT_URL; sup.textContent = CFG.SUPPORT_LABEL || 'Dukung pembuatnya'; }
+    else sup.hidden = true;
     go('result');
+    renderClock();
     $('#live').textContent = `Struk: hemat ${sum.pct} persen. Gelar ${sum.title}.`;
     setTimeout(() => $('#btn-share').focus({ preventScroll: true }), 60);
   }
 
+  // Teks share selalu memakai skor resmi (D3.4) dan tanpa harga (D4).
+  function shareSummary() { const o = G.official; return o && o.rows ? o : G.summary; }
   function shareText() {
-    const s = G.summary;
-    return `Gw hemat ${s.pct}% di ${codeLabel(s.code)} (Tawar Dong). Gelar: ${s.title}. Berani lebih sadis? ${challengeUrl(s.code, s.pct)}`;
+    const s = shareSummary();
+    const st = E.isDaily(s.code) ? currentStreak() : 0;
+    return E.shareLines(s, { label: codeLabel(s.code), streak: st, url: challengeUrl(s.code, s.pct) });
+  }
+
+  // Hitung mundur + streak (D5). Hanya diperbarui saat layar mulai atau struk harian tampil.
+  function renderClock() {
+    const st = currentStreak();
+    const txt = `Pasar baru buka ${untilMidnight()} lagi.` + (st >= 1 ? ` Streak lo ${st} hari.` : '');
+    $('#next-market').textContent = txt;
+    const showR = G.screen === 'result' && G.summary && E.isDaily(G.summary.code) && !G.practice;
+    $('#r-next').hidden = !showR;
+    if (showR) $('#r-next').textContent = txt;
+  }
+  function tickClock() {
+    if (G.screen !== 'start' && G.screen !== 'result') return;
+    if (G.screen === 'start' && G.day && G.day !== todayCode()) { renderStart(); return; }
+    renderClock();
   }
 
   let toastT;
@@ -296,7 +387,8 @@
   async function doShare() {
     const btn = $('#btn-share'); btn.disabled = true;
     try {
-      const r = await SH.sharePng(G.summary, { label: codeLabel(G.summary.code), short: challengeUrl(G.summary.code, G.summary.pct).replace(/^https?:\/\//, '') }, shareText());
+      const s = shareSummary();
+      const r = await SH.sharePng(s, { label: codeLabel(s.code), short: challengeUrl(s.code, s.pct).replace(/^https?:\/\//, '') }, shareText());
       if (r === 'downloaded') toast('Struk tersimpan sebagai PNG.');
       else if (r === 'shared') toast('Struk terkirim.');
     } catch (e) { toast('Struk gagal dibuat. Coba lagi.'); }
@@ -333,7 +425,10 @@
   }
 
   function bind() {
-    $('#btn-daily').addEventListener('click', () => startMarket(G.challenge ? G.challenge.code : todayCode()));
+    $('#btn-daily').addEventListener('click', () => {
+      const code = G.challenge ? G.challenge.code : todayCode();
+      if (officialOf(code)) showOfficial(code); else startMarket(code);
+    });
     $('#btn-free').addEventListener('click', () => startMarket(G.challenge ? todayCode() : freeCode()));
     $('#btn-tawar').addEventListener('click', () => act('offer'));
     $('#btn-pergi').addEventListener('click', () => act('walk'));
@@ -395,8 +490,9 @@
     if (d.sound) setSound(true); else setSound(false);
     // suara hanya boleh membuat AudioContext setelah gesture: set() di atas memanggil ctx() hanya bila on.
     renderStart();
+    setInterval(tickClock, 1000);
   }
 
-  TD.app = { G, todayCode, codeLabel, challengeUrl };
+  TD.app = { G, todayCode, codeLabel, challengeUrl, shareText, officialOf, currentStreak };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })(window);

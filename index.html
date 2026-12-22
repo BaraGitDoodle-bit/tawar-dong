@@ -5,8 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B4BB0">
 <meta name="description" content="Pedagang buka harga. Lo tawar serendah mungkin. Jangan sampai diusir.">
-<meta property="og:title" content="Tawar Dong">
-<meta property="og:description" content="Pedagang buka harga. Lo tawar serendah mungkin. Jangan sampai diusir.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tawar Dong">
+<meta property="og:title" content="Tawar Dong: tawar serendah mungkin, jangan sampai diusir">
+<meta property="og:description" content="Game tawar-menawar pasar. Satu pasar baru tiap hari, satu kesempatan resmi. Kalahin hemat temen lo.">
+<meta property="og:url" content="https://tawar-dong.pages.dev/">
+<meta property="og:image" content="https://tawar-dong.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Papan harga kardus bertulisan Tawar Dong dan struk belanja hemat 47 persen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tawar Dong">
+<meta name="twitter:description" content="Pedagang buka harga. Lo tawar serendah mungkin. Jangan sampai diusir.">
+<meta name="twitter:image" content="https://tawar-dong.pages.dev/og.png">
+<link rel="canonical" href="https://tawar-dong.pages.dev/">
 <title>Tawar Dong</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231B4BB0'/%3E%3Cpath d='M8 20 L56 16 L58 46 L10 50 Z' fill='%23CC9A5C' stroke='%23000' stroke-width='3'/%3E%3Ctext x='33' y='40' font-size='20' font-family='Arial' font-weight='900' text-anchor='middle'%3ERp%3C/text%3E%3C/svg%3E">
 <style>
@@ -157,12 +169,21 @@ button:disabled{cursor:default;opacity:.55}
 #ask-tick{position:absolute;top:6px;width:8px;height:36px;background:var(--putih);border:2.5px solid var(--ink);border-radius:3px;translate:-50% 0;pointer-events:none;z-index:0}
 .act-row{display:grid;gap:4px}
 #btn-tawar,#btn-next{min-height:clamp(52px,7.4vh,68px);font-size:clamp(24px,3.8vh,34px)}
-.controls.ended .offer-head,.controls.ended #offer-hint,.controls.ended .slider-row{opacity:.45}
+.controls.ended .offer-head{opacity:.45}
+.controls.ended #offer-hint,.controls.ended .slider-row{display:none}
+#reveal{background:var(--struk);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:8px 12px;
+  font-size:clamp(17px,2.5vh,22px);font-weight:800;line-height:1.15;transform:rotate(-.6deg)}
+.hud-left{display:flex;align-items:center;gap:8px}
+#hud-mode{background:var(--struk);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:1px 8px;font-weight:800;font-size:clamp(14px,2vh,18px)}
+#r-mode{background:var(--struk);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:6px 10px;font-weight:800;text-align:center;font-size:clamp(15px,2.2vh,19px);line-height:1.15}
+#r-next{text-align:center;font-size:clamp(15px,2.2vh,19px);opacity:.92}
+a.btn{text-decoration:underline;color:var(--putih)}
+.res-links{gap:6px;flex-wrap:wrap}
 
 /* ---------- RESULT ---------- */
 #scr-result{grid-template-rows:minmax(0,1fr) auto;gap:var(--gap);justify-items:center;align-items:center}
 .struk{background:var(--struk);color:var(--ink);font-family:var(--f-mono);font-weight:400;
-  width:min(100%,380px);padding:clamp(14px,2.6vh,26px) clamp(14px,4vw,24px);font-size:clamp(11.5px,1.75vh,15px);line-height:1.35;
+  width:min(100%,380px);padding:clamp(12px,2.2vh,26px) clamp(14px,4vw,24px);font-size:clamp(11px,1.6vh,15px);line-height:1.32;
   --z:9px;
   -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%,
     conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;
@@ -177,7 +198,7 @@ button:disabled{cursor:default;opacity:.55}
 #r-rows .fail{font-weight:700}
 .sum-row{display:flex;justify-content:space-between}
 .sum-row.b{font-weight:700}
-#r-pct{display:block;font-family:var(--f-marker);color:var(--merah-tua);font-size:clamp(46px,8.6vh,88px);line-height:1;text-align:center;margin-top:4px}
+#r-pct{display:block;font-family:var(--f-marker);color:var(--merah-tua);font-size:clamp(40px,7.4vh,88px);line-height:1;text-align:center;margin-top:4px}
 #r-title{font-family:var(--f-marker);font-weight:400;font-size:clamp(20px,3.2vh,30px);line-height:1.1;text-align:center}
 #r-blurb{text-align:center;margin-top:2px}
 .res-side{display:grid;gap:10px;width:min(100%,420px)}
@@ -223,7 +244,8 @@ button:disabled{cursor:default;opacity:.55}
   .offer-head label,#offer-hint,.sabar,#hud-lapak{font-size:clamp(14px,3.4vh,24px)}
 
   #scr-result{grid-template-columns:auto minmax(0,420px);grid-template-rows:minmax(0,1fr);justify-content:center;column-gap:clamp(18px,4vw,56px)}
-  .struk{font-size:clamp(10px,2.55vh,15px);width:min(46vw,380px)}
+  .struk{font-size:clamp(10px,2.45vh,15px);width:min(46vw,380px)}
+  #reveal,#r-mode,#r-next{font-size:clamp(13px,3.4vh,20px)}
   .struk h2{font-size:clamp(20px,5.4vh,40px)}
   #r-pct{font-size:clamp(34px,11vh,88px)}
   #r-title{font-size:clamp(16px,4.4vh,30px)}
@@ -240,6 +262,11 @@ button:disabled{cursor:default;opacity:.55}
 }
 @media (orientation:portrait) and (max-height:700px){
   .peek{display:none}
+  .struk hr{margin:4px 0}
+  .struk h2{font-size:26px}
+  #r-pct{font-size:40px;margin-top:0}
+  #r-rows{gap:1px}
+  .res-side{gap:8px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -266,13 +293,15 @@ button:disabled{cursor:default;opacity:.55}
         <button id="btn-free" class="btn btn-kardus" type="button">Main bebas</button>
       </div>
       <p id="records" class="records"></p>
+      <p id="next-market" class="records"></p>
+      <p id="sponsor" class="records" hidden></p>
     </div>
   </section>
 
   <!-- PLAY -->
   <section id="scr-play" class="scr" hidden aria-label="Lapak">
     <div class="hud">
-      <span id="hud-lapak">Lapak 1/3</span>
+      <span class="hud-left"><span id="hud-lapak">Lapak 1/3</span> <span id="hud-mode" hidden>Latihan</span></span>
       <div id="sabar" class="sabar" role="img" aria-label="Kesabaran"><span class="sabar-label" aria-hidden="true">Kesabaran</span><span id="sabar-pips" aria-hidden="true"></span></div>
       <button class="btn-sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Suara mati</span></button>
     </div>
@@ -297,6 +326,7 @@ button:disabled{cursor:default;opacity:.55}
         <div class="range-wrap"><input id="offer" type="range" min="1000" max="100000" step="1000" value="50000"><i id="ask-tick" aria-hidden="true"></i></div>
         <button id="btn-plus" class="nudge" type="button" aria-label="Tambah seribu">+</button>
       </div>
+      <p id="reveal" role="status" hidden></p>
       <div class="act-row">
         <button id="btn-tawar" class="btn btn-main" type="button">Tawar</button>
         <button id="btn-next" class="btn btn-main" type="button" hidden>Lapak berikutnya</button>
@@ -323,6 +353,7 @@ button:disabled{cursor:default;opacity:.55}
       <p id="r-blurb"></p>
     </article>
     <div class="res-side">
+      <p id="r-mode" hidden></p>
       <p id="r-vs" hidden></p>
       <button id="btn-share" class="btn btn-main" type="button">Bagikan struk</button>
       <button id="btn-challenge" class="btn btn-kardus" type="button">Tantang teman</button>
@@ -330,7 +361,8 @@ button:disabled{cursor:default;opacity:.55}
         <button id="btn-again" class="btn" type="button">Pasar baru</button>
         <button id="btn-retry" class="btn" type="button">Ulangi pasar ini</button>
       </div>
-      <div class="res-links"><button id="btn-home" class="btn btn-ghost" type="button">Ke depan pasar</button></div>
+      <p id="r-next" hidden></p>
+      <div class="res-links"><button id="btn-home" class="btn btn-ghost" type="button">Ke depan pasar</button><a id="support" class="btn btn-ghost" target="_blank" rel="noopener" hidden></a></div>
     </div>
   </section>
 </div>
@@ -346,6 +378,20 @@ button:disabled{cursor:default;opacity:.55}
   </div>
 </div>
 
+<script>/* Tawar Dong: konfigurasi monetisasi. Kosong = tidak tampil apa pun.
+   Isi hanya setelah syarat di MONETISASI.md terpenuhi. */
+(function (root) {
+  'use strict';
+  root.TawarDong = root.TawarDong || {};
+  root.TawarDong.config = {
+    // Link donasi, misalnya 'https://saweria.co/namakamu' atau 'https://trakteer.id/namakamu'.
+    SUPPORT_URL: '',
+    SUPPORT_LABEL: 'Sawer pedagangnya',
+    // Sponsor pasar harian: { name: 'Nama Brand', line: 'Kalimat pembuka pedagang (boleh pakai {harga} dan {barang})' }
+    SPONSOR: null
+  };
+})(window);
+</script>
 <script>/* Tawar Dong — engine murni (tanpa DOM). Deterministik per kode pasar. */
 (function (root) {
   'use strict';
@@ -640,7 +686,9 @@ button:disabled{cursor:default;opacity:.55}
     const rows = market.map((l, i) => {
       const st = states[i];
       return { name: l.item.name, seller: l.seller.name, p0: l.p0, paid: st.outcome === 'deal' ? st.paid : null,
-        outcome: st.outcome, overpaid: !!st.overpaid };
+        outcome: st.outcome, overpaid: !!st.overpaid, floor: l.floor,
+        pl: Math.max(0, st.patience | 0), pm: l.patienceMax, n: (st.offers || []).length,
+        last: st.offers && st.offers.length ? st.offers[st.offers.length - 1] : null };
     });
     const totalP0 = rows.reduce((a, r) => a + r.p0, 0);
     const saved = rows.reduce((a, r) => a + (r.paid != null ? r.p0 - r.paid : 0), 0);
@@ -656,6 +704,46 @@ button:disabled{cursor:default;opacity:.55}
     return { code: market[0].code, rows, totalP0, saved, paid, pct, fails, overpaid, title: t.title, blurb: t.blurb };
   }
 
+  // ---------- Bongkar modal ----------
+  function revealLine(row) {
+    if (row.paid != null) {
+      const d = row.paid - row.floor;
+      return d <= 0 ? `Modal dia ${rp(row.floor)}. Pas di modal. Pedagang cuma dapet capek.`
+        : `Modal dia ${rp(row.floor)}. Lo bayar ${rp(d)} di atas modal.`;
+    }
+    if (row.last == null) return `Modal dia ${rp(row.floor)}.`;
+    const k = row.floor - row.last;
+    return k > 0 ? `Modal dia ${rp(row.floor)}. Tawaran terakhir lo ${rp(row.last)}, kurang ${rp(k)}.`
+      : `Modal dia ${rp(row.floor)}. Tawaran lo udah cukup, sabarnya yang habis.`;
+  }
+
+  // ---------- Teks share tanpa bocoran harga ----------
+  function shareLines(sum, opt) {
+    const o = opt || {};
+    const out = ['Tawar Dong, ' + (o.label || sum.code)];
+    sum.rows.forEach((r, i) => {
+      const box = '\u25A0'.repeat(r.pl) + '\u25A1'.repeat(Math.max(0, r.pm - r.pl));
+      if (r.paid != null) out.push(`Lapak ${i + 1} ${box} deal, ${r.n}x nawar`);
+      else out.push(`Lapak ${i + 1} \u2715 ${r.outcome === 'kicked' ? 'diusir' : 'ditinggal'}`);
+    });
+    out.push(`Hemat ${sum.pct}%: ${sum.title}`);
+    if (o.streak >= 2) out.push(`Streak ${o.streak} hari`);
+    if (o.url) out.push('Kalahin gw: ' + o.url);
+    return out.join('\n');
+  }
+
+  // ---------- Streak harian ----------
+  function dayKey(d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function streak(dailyCodes, now) {
+    const set = new Set(dailyCodes.map(String));
+    const d = new Date(now ? now.getTime() : Date.now());
+    d.setHours(12, 0, 0, 0);
+    if (!set.has(String(dayKey(d)))) d.setDate(d.getDate() - 1);
+    let n = 0;
+    while (set.has(String(dayKey(d)))) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
   // ---------- Kode pasar ----------
   const isDaily = (c) => /^\d{8}$/.test(c);
   const isFree = (c) => /^B[A-HJ-NP-Z2-9]{5}$/.test(c);
@@ -663,7 +751,7 @@ button:disabled{cursor:default;opacity:.55}
 
   root.TawarDong = root.TawarDong || {};
   root.TawarDong.engine = {
-    hash32, rng, rp, r1000, SELLERS, ITEMS, LINES, makeMarket, startLapak, resolveOffer, walkAway, summarize,
+    hash32, rng, rp, r1000, revealLine, shareLines, streak, dayKey, SELLERS, ITEMS, LINES, makeMarket, startLapak, resolveOffer, walkAway, summarize,
     validCode, isDaily, isFree
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -988,6 +1076,7 @@ button:disabled{cursor:default;opacity:.55}
   'use strict';
   const TD = root.TawarDong;
   const E = TD.engine, ART = TD.art, SND = TD.audio, SH = TD.share;
+  const CFG = TD.config || {};
   const $ = (s) => document.querySelector(s);
   const rp = E.rp;
   const reduced = () => root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -999,6 +1088,39 @@ button:disabled{cursor:default;opacity:.55}
     read() { try { return JSON.parse(root.localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } },
     write(d) { try { root.localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* tanpa simpan */ } }
   };
+
+  // ---------- skor resmi (percobaan pertama per pasar) ----------
+  const MAX_RESULTS = 60;
+  function officialOf(code, d) {
+    d = d || store.read();
+    const r = d.results && d.results[code];
+    if (r) return r;
+    if (d.daily && d.daily[code] != null) return { pct: d.daily[code], legacy: true }; // data V1
+    return null;
+  }
+  function saveOfficial(sum) {
+    const d = store.read();
+    d.results = d.results || {};
+    if (d.results[sum.code]) return;
+    d.results[sum.code] = Object.assign({}, sum, { at: Date.now() });
+    const keys = Object.keys(d.results).sort((a, b) => d.results[a].at - d.results[b].at);
+    while (keys.length > MAX_RESULTS) delete d.results[keys.shift()];
+    if (E.isDaily(sum.code)) { d.daily = d.daily || {}; d.daily[sum.code] = sum.pct; }
+    d.best = (!d.best || sum.pct > d.best.pct) ? { pct: sum.pct, code: sum.code } : d.best;
+    store.write(d);
+  }
+  function dailyCodes(d) {
+    d = d || store.read();
+    const set = new Set(Object.keys(d.daily || {}));
+    Object.keys(d.results || {}).forEach((k) => { if (E.isDaily(k)) set.add(k); });
+    return [...set];
+  }
+  function currentStreak() { return E.streak(dailyCodes()); }
+  function untilMidnight() {
+    const now = new Date(); const m = new Date(now); m.setHours(24, 0, 0, 0);
+    const t = Math.max(0, Math.floor((m - now) / 1000));
+    return `${pad(Math.floor(t / 3600))}.${pad(Math.floor((t % 3600) / 60))}.${pad(t % 60)}`;
+  }
 
   // ---------- kode pasar ----------
   const pad = (n) => String(n).padStart(2, '0');
@@ -1020,7 +1142,7 @@ button:disabled{cursor:default;opacity:.55}
   // ---------- state ----------
   const G = {
     screen: 'start', code: null, market: null, i: 0, states: [], phase: 'idle',
-    challenge: null, summary: null, mood: 'netral', crossed: []
+    challenge: null, summary: null, official: null, practice: false, mood: 'netral', crossed: [], day: null
   };
 
   function parseChallenge() {
@@ -1072,10 +1194,17 @@ button:disabled{cursor:default;opacity:.55}
       $('#btn-daily').textContent = 'Masuk pasar hari ini';
       $('#btn-free').textContent = 'Main bebas';
     }
+    const offToday = officialOf(today, d);
+    if (!ch && offToday) $('#btn-daily').textContent = 'Lihat struk hari ini';
+    if (ch && officialOf(ch.code, d)) $('#btn-daily').textContent = 'Lihat hasil lo vs temen';
     const bits = [];
-    if (d.daily && d.daily[today] != null) bits.push(`Pasar hari ini: hemat ${d.daily[today]}%`);
+    if (offToday) bits.push(`Pasar hari ini: hemat ${offToday.pct}%`);
     if (d.best) bits.push(`Rekor lo: ${d.best.pct}%`);
     $('#records').textContent = bits.join('. ') + (bits.length ? '.' : 'Belum ada rekor. Pasar menunggu.');
+    G.day = today;
+    renderClock();
+    const sp = $('#sponsor');
+    if (CFG.SPONSOR && CFG.SPONSOR.name) { sp.hidden = false; sp.textContent = `Pasar hari ini disponsori ${CFG.SPONSOR.name}`; } else sp.hidden = true;
     const s = E.SELLERS[E.hash32(today) % E.SELLERS.length];
     $('#start-face').innerHTML = ART.face(s, 'senyum');
     go('start');
@@ -1084,6 +1213,9 @@ button:disabled{cursor:default;opacity:.55}
   // ---------- PLAY ----------
   function startMarket(code) {
     G.code = code; G.market = E.makeMarket(code); G.i = 0; G.states = []; G.summary = null;
+    G.official = officialOf(code);
+    G.practice = !!(G.official && G.official.rows); // data V1 tanpa baris boleh dimainkan resmi sekali lagi
+    $('#hud-mode').hidden = !G.practice;
     SND.play.tap();
     go('play');
     startLapak();
@@ -1107,7 +1239,12 @@ button:disabled{cursor:default;opacity:.55}
     $('#btn-pergi').hidden = true; $('#btn-pergi').disabled = false;
     renderTag(); renderOffer(); renderPatience();
     $('#face').classList.remove('enter'); void $('#face').offsetWidth; if (!reduced()) $('#face').classList.add('enter');
-    say(r.line, l.seller.id === 'darto' ? 'cuek' : 'senyum');
+    let line = r.line;
+    if (G.i === 0 && E.isDaily(G.code) && CFG.SPONSOR && CFG.SPONSOR.line) {
+      line = CFG.SPONSOR.line.replace('{harga}', rp(l.p0)).replace('{barang}', l.item.name);
+    }
+    say(line, l.seller.id === 'darto' ? 'cuek' : 'senyum');
+    $('#reveal').hidden = true;
     SND.play.hmm(l.seller.pitch);
   }
 
@@ -1191,6 +1328,9 @@ button:disabled{cursor:default;opacity:.55}
     stamp.hidden = false;
     if (!reduced()) { stamp.classList.add('slam'); setTimeout(() => SND.play.stamp(), 120); }
     $('#controls').classList.add('ended');
+    const row = E.summarize([G.market[G.i]], [st]).rows[0];
+    $('#reveal').textContent = E.revealLine(row);
+    $('#reveal').hidden = false;
     $('#offer').disabled = true; $('#btn-minus').disabled = true; $('#btn-plus').disabled = true;
     $('#btn-tawar').hidden = true; $('#btn-pergi').hidden = true;
     const next = $('#btn-next');
@@ -1230,16 +1370,28 @@ button:disabled{cursor:default;opacity:.55}
   // ---------- RESULT ----------
   function showResult() {
     const sum = E.summarize(G.market, G.states);
+    if (!G.practice) saveOfficial(sum);
+    renderResult(sum, G.practice);
+  }
+
+  // Struk resmi yang sudah tersimpan, tanpa main ulang (D3.3).
+  function showOfficial(code) {
+    const off = officialOf(code);
+    if (!off || off.legacy || !off.rows) { startMarket(code); return; }
+    G.code = code; G.market = E.makeMarket(code); G.official = off; G.practice = false;
+    renderResult(off, false);
+  }
+
+  function renderResult(sum, practice) {
     G.summary = sum;
-    const d = store.read();
-    d.best = (!d.best || sum.pct > d.best.pct) ? { pct: sum.pct, code: sum.code } : d.best;
-    if (E.isDaily(sum.code)) { d.daily = d.daily || {}; d.daily[sum.code] = Math.max(sum.pct, d.daily[sum.code] || 0); }
-    store.write(d);
+    if (!practice) G.official = officialOf(sum.code) || sum;
+    const off = G.official;
 
     $('#r-label').textContent = codeLabel(sum.code);
     $('#r-rows').innerHTML = sum.rows.map((r) => {
       const st = r.paid != null ? rp(r.paid).slice(2) : (r.outcome === 'kicked' ? 'DIUSIR' : 'DITINGGAL');
-      return `<li><span>${r.name}</span><span>${rp(r.p0).slice(2)}</span><span class="who">${r.seller}</span><span class="${r.paid == null ? 'fail' : ''}">${st}</span></li>`;
+      const modal = r.floor != null ? `, modal ${rp(r.floor).slice(2)}` : '';
+      return `<li><span>${r.name}</span><span>${rp(r.p0).slice(2)}</span><span class="who">${r.seller}${modal}</span><span class="${r.paid == null ? 'fail' : ''}">${st}</span></li>`;
     }).join('');
     $('#r-total').textContent = rp(sum.totalP0).slice(2);
     $('#r-paid').textContent = rp(sum.paid).slice(2);
@@ -1247,22 +1399,49 @@ button:disabled{cursor:default;opacity:.55}
     $('#r-pct').textContent = sum.pct + '%';
     $('#r-title').textContent = sum.title;
     $('#r-blurb').textContent = sum.blurb;
+    $('#r-mode').hidden = !practice;
+    $('#r-mode').textContent = practice ? `Latihan, nggak dihitung. Skor resmi: ${off.pct}%.` : '';
     const ch = G.challenge && G.challenge.code === sum.code ? G.challenge : null;
     const vs = $('#r-vs');
     if (ch) {
+      const my = off.pct;
       vs.hidden = false;
-      vs.textContent = sum.pct > ch.pct ? `Lo ${sum.pct}%, temen lo ${ch.pct}%. Lo menang. Kirim balik.`
-        : sum.pct === ch.pct ? `Seri, ${sum.pct}% lawan ${ch.pct}%. Ulangi buat menang.`
-          : `Lo ${sum.pct}%, temen lo ${ch.pct}%. Kalah ${ch.pct - sum.pct} poin. Ulangi pasar ini.`;
+      vs.textContent = my > ch.pct ? `Lo ${my}%, temen lo ${ch.pct}%. Lo menang. Kirim balik.`
+        : my === ch.pct ? `Seri, ${my}% lawan ${ch.pct}%.`
+          : `Lo ${my}%, temen lo ${ch.pct}%. Kalah ${ch.pct - my} poin.`;
     } else vs.hidden = true;
+    $('#btn-retry').textContent = 'Latihan lagi';
+    $('#btn-share').textContent = practice ? 'Bagikan struk resmi' : 'Bagikan struk';
+    const sup = $('#support');
+    if (CFG.SUPPORT_URL && /^https:\/\//.test(CFG.SUPPORT_URL)) { sup.hidden = false; sup.href = CFG.SUPPORT_URL; sup.textContent = CFG.SUPPORT_LABEL || 'Dukung pembuatnya'; }
+    else sup.hidden = true;
     go('result');
+    renderClock();
     $('#live').textContent = `Struk: hemat ${sum.pct} persen. Gelar ${sum.title}.`;
     setTimeout(() => $('#btn-share').focus({ preventScroll: true }), 60);
   }
 
+  // Teks share selalu memakai skor resmi (D3.4) dan tanpa harga (D4).
+  function shareSummary() { const o = G.official; return o && o.rows ? o : G.summary; }
   function shareText() {
-    const s = G.summary;
-    return `Gw hemat ${s.pct}% di ${codeLabel(s.code)} (Tawar Dong). Gelar: ${s.title}. Berani lebih sadis? ${challengeUrl(s.code, s.pct)}`;
+    const s = shareSummary();
+    const st = E.isDaily(s.code) ? currentStreak() : 0;
+    return E.shareLines(s, { label: codeLabel(s.code), streak: st, url: challengeUrl(s.code, s.pct) });
+  }
+
+  // Hitung mundur + streak (D5). Hanya diperbarui saat layar mulai atau struk harian tampil.
+  function renderClock() {
+    const st = currentStreak();
+    const txt = `Pasar baru buka ${untilMidnight()} lagi.` + (st >= 1 ? ` Streak lo ${st} hari.` : '');
+    $('#next-market').textContent = txt;
+    const showR = G.screen === 'result' && G.summary && E.isDaily(G.summary.code) && !G.practice;
+    $('#r-next').hidden = !showR;
+    if (showR) $('#r-next').textContent = txt;
+  }
+  function tickClock() {
+    if (G.screen !== 'start' && G.screen !== 'result') return;
+    if (G.screen === 'start' && G.day && G.day !== todayCode()) { renderStart(); return; }
+    renderClock();
   }
 
   let toastT;
@@ -1281,7 +1460,8 @@ button:disabled{cursor:default;opacity:.55}
   async function doShare() {
     const btn = $('#btn-share'); btn.disabled = true;
     try {
-      const r = await SH.sharePng(G.summary, { label: codeLabel(G.summary.code), short: challengeUrl(G.summary.code, G.summary.pct).replace(/^https?:\/\//, '') }, shareText());
+      const s = shareSummary();
+      const r = await SH.sharePng(s, { label: codeLabel(s.code), short: challengeUrl(s.code, s.pct).replace(/^https?:\/\//, '') }, shareText());
       if (r === 'downloaded') toast('Struk tersimpan sebagai PNG.');
       else if (r === 'shared') toast('Struk terkirim.');
     } catch (e) { toast('Struk gagal dibuat. Coba lagi.'); }
@@ -1318,7 +1498,10 @@ button:disabled{cursor:default;opacity:.55}
   }
 
   function bind() {
-    $('#btn-daily').addEventListener('click', () => startMarket(G.challenge ? G.challenge.code : todayCode()));
+    $('#btn-daily').addEventListener('click', () => {
+      const code = G.challenge ? G.challenge.code : todayCode();
+      if (officialOf(code)) showOfficial(code); else startMarket(code);
+    });
     $('#btn-free').addEventListener('click', () => startMarket(G.challenge ? todayCode() : freeCode()));
     $('#btn-tawar').addEventListener('click', () => act('offer'));
     $('#btn-pergi').addEventListener('click', () => act('walk'));
@@ -1380,9 +1563,10 @@ button:disabled{cursor:default;opacity:.55}
     if (d.sound) setSound(true); else setSound(false);
     // suara hanya boleh membuat AudioContext setelah gesture: set() di atas memanggil ctx() hanya bila on.
     renderStart();
+    setInterval(tickClock, 1000);
   }
 
-  TD.app = { G, todayCode, codeLabel, challengeUrl };
+  TD.app = { G, todayCode, codeLabel, challengeUrl, shareText, officialOf, currentStreak };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })(window);
 </script>

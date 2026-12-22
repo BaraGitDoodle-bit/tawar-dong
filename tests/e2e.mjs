@@ -6,6 +6,7 @@ const URL = process.env.URL || 'http://localhost:8765/index.html';
 const SHOT = 'screenshots';
 mkdirSync(SHOT, { recursive: true });
 let pass = 0, fail = 0;
+const E_rp = (n) => 'Rp' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const ok = (cond, name) => { if (cond) { pass++; console.log('  PASS', name); } else { fail++; console.log('  FAIL', name); } };
 
 const browser = await chromium.launch();
@@ -28,6 +29,7 @@ async function page(vp, opts = {}) {
   return p;
 }
 const noScroll = (p) => p.evaluate(() => {
+  const sk = document.querySelector('.struk'); if (sk && !sk.closest('[hidden]') && sk.scrollHeight > sk.clientHeight + 1) return 'struk clipped ' + sk.scrollHeight + '>' + sk.clientHeight;
   const vis = [...document.querySelectorAll('.scr:not([hidden]) *')].filter((e) => {
     const r = e.getBoundingClientRect(); return r.width && (r.bottom > innerHeight + 1 || r.right > innerWidth + 1 || r.top < -1 || r.left < -1);
   });
@@ -299,13 +301,136 @@ console.log('Reduced motion / storage / audio');
   await a.ctx.close();
 }
 
+// ---------------- 7. V1.1: preview, modal, skor resmi, share, streak, slot ----------------
+console.log('V1.1');
+{
+  const { readFileSync, statSync } = await import('node:fs');
+  const html = readFileSync('index.html', 'utf8');
+  const meta = (k) => (html.match(new RegExp(`(?:property|name)="${k}" content="([^"]+)"`)) || [])[1];
+  ok(meta('og:image') === 'https://tawar-dong.pages.dev/og.png' && meta('twitter:card') === 'summary_large_image' && meta('og:url'), 'OG + Twitter meta present');
+  const png = readFileSync('og.png');
+  ok(png.subarray(0, 8).toString('hex') === '89504e470d0a1a0a' && png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630 && statSync('og.png').size < 300 * 1024, 'og.png 1200x630 < 300 KB');
+
+  const p = await page({ width: 390, height: 844 });
+  const today = await p.evaluate(() => window.TawarDong.app.todayCode());
+  await p.click('#btn-daily');
+  // lapak 1: deal di harga minta
+  let g = await G(p); await setOffer(p, g.st.ask); await p.click('#btn-tawar'); await waitIdle(p);
+  const rev1 = await p.textContent('#reveal');
+  ok(await p.isVisible('#reveal') && rev1.includes('Modal dia') && rev1.includes(E_rp(g.lapak.floor)), 'reveal after deal: ' + rev1);
+  await p.waitForTimeout(450);
+  { const ns = await noScroll(p); ok(!(await p.isVisible('#offer-hint')) && ns === true, 'reveal replaces slider, fits ' + (ns === true ? '' : ns)); }
+  await p.screenshot({ path: `${SHOT}/v11-reveal-deal.png` });
+  // lapak 2: diusir
+  await p.click('#btn-next');
+  let guard = 0;
+  while ((await G(p)).phase !== 'ended' && guard++ < 10) { await setOffer(p, 1000 + guard * 1000); await p.click('#btn-tawar'); await waitIdle(p); }
+  g = await G(p);
+  const rev2 = await p.textContent('#reveal');
+  ok(g.st.outcome === 'kicked' && rev2.includes('kurang'), 'reveal after kicked: ' + rev2);
+  await p.screenshot({ path: `${SHOT}/v11-reveal-kicked.png` });
+  await p.click('#btn-next');
+  g = await G(p); await setOffer(p, g.st.ask); await p.click('#btn-tawar'); await waitIdle(p); await p.click('#btn-next');
+  const officialPct = await p.textContent('#r-pct');
+  ok((await p.textContent('#r-rows')).includes('modal'), 'on-screen receipt shows modal');
+  ok(await p.isVisible('#r-next') && /Pasar baru buka \d\d\.\d\d\.\d\d lagi\. Streak lo 1 hari\./.test(await p.textContent('#r-next')), 'daily result shows countdown + streak: ' + await p.textContent('#r-next'));
+  ok(!(await p.isVisible('#r-mode')), 'official run has no practice label');
+  ok((await noScroll(p)) === true, 'result with countdown fits');
+  await p.screenshot({ path: `${SHOT}/v11-result-official.png` });
+
+  await p.click('#btn-challenge');
+  const clip = await p.evaluate(() => navigator.clipboard.readText());
+  const lines = clip.split('\n');
+  ok(lines.length >= 6 && /^Lapak 1 [■□]+ deal, \dx nawar$/.test(lines[1]) && /^Lapak 2 ✕ diusir$/.test(lines[2]), 'share text multi-line: ' + JSON.stringify(lines.slice(0, 4)));
+  ok(!/Rp|\d{2}\.\d{3}/.test(clip.replace(/https?:\S+/, '')), 'share text has no prices/modal');
+  ok(clip.includes('?p=' + today + '&t=' + officialPct.replace('%', '')), 'share link carries official pct');
+  writeFileSync(`${SHOT}/clipboard-sample-v11.txt`, clip);
+  // PNG struk tidak memuat modal: render teks canvas diperiksa lewat fungsi gambar
+  const pngHasModal = await p.evaluate(() => {
+    const texts = []; const orig = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { texts.push(String(t)); return orig.call(this, t, ...a); };
+    const G2 = window.TawarDong.app.G;
+    window.TawarDong.share.drawReceipt(G2.official, { label: 'x', short: 'y' });
+    CanvasRenderingContext2D.prototype.fillText = orig;
+    return texts.some((t) => /modal/i.test(t));
+  });
+  ok(!pngHasModal, 'PNG receipt does not reveal modal');
+
+  // main lagi = latihan, skor resmi tidak berubah walau hasil latihan lebih tinggi
+  await p.click('#btn-retry');
+  ok(await p.isVisible('#hud-mode'), 'replay is labelled Latihan');
+  for (let k = 0; k < 3; k++) {
+    g = await G(p);
+    let o = g.lapak.floor; guard = 0;
+    while ((await G(p)).phase !== 'ended' && guard++ < 12) { g = await G(p); await setOffer(p, Math.min(o, g.st.ask)); await p.click('#btn-tawar'); await waitIdle(p); o += 2000; }
+    await p.click('#btn-next');
+  }
+  const practicePct = await p.textContent('#r-pct');
+  { const ns = await noScroll(p); ok(ns === true, 'practice result fits, receipt not clipped ' + (ns === true ? '' : ns)); }
+  ok(await p.isVisible('#r-mode') && (await p.textContent('#r-mode')).includes(officialPct), 'practice result labelled, shows official ' + officialPct + ' (practice ' + practicePct + ')');
+  ok((await p.textContent('#btn-share')) === 'Bagikan struk resmi', 'practice share button uses official');
+  ok(!(await p.isVisible('#r-next')), 'no countdown on practice receipt');
+  await p.screenshot({ path: `${SHOT}/v11-result-practice.png` });
+  await p.click('#btn-challenge');
+  const clip2 = await p.evaluate(() => navigator.clipboard.readText());
+  ok(clip2.includes('&t=' + officialPct.replace('%', '')), 'challenge after practice still official pct');
+  const stored = await p.evaluate((c) => JSON.parse(localStorage.getItem('tawardong:v1')).results[c].pct, today);
+  ok(stored + '%' === officialPct, 'stored official unchanged: ' + stored);
+
+  // start screen: daily sudah dimainkan -> lihat struk, bukan main ulang
+  await p.click('#btn-home');
+  ok((await p.textContent('#btn-daily')) === 'Lihat struk hari ini', 'start button becomes Lihat struk hari ini');
+  ok(/Streak lo 1 hari/.test(await p.textContent('#next-market')), 'start shows streak + countdown');
+  await p.screenshot({ path: `${SHOT}/v11-start-played.png` });
+  ok((await noScroll(p)) === true, 'start with countdown fits');
+  await p.click('#btn-daily');
+  g = await G(p);
+  ok(g.screen === 'result' && (await p.textContent('#r-pct')) === officialPct && !(await p.isVisible('#r-mode')), 'daily reopens official receipt');
+  const before = await p.textContent('#next-market');
+  await p.waitForTimeout(1100);
+  await p.click('#btn-home');
+  ok((await p.textContent('#next-market')) !== before, 'countdown ticks');
+  ok(!(await p.isVisible('#support')) && !(await p.isVisible('#sponsor')), 'support/sponsor hidden when config empty');
+  ok(p.errors.length === 0, 'V1.1 flow: no console errors ' + p.errors.join(' | '));
+  await p.ctx.close();
+
+  // streak dari riwayat buatan
+  const st = await page({ width: 390, height: 844 });
+  const r = await st.evaluate(() => {
+    const E = window.TawarDong.engine; const d = (o) => { const x = new Date(2026, 0, 10 + o, 12); return String(E.dayKey(x)); };
+    return [E.streak([d(-1), d(0)], new Date(2026, 0, 10, 9)), E.streak([d(-2), d(0)], new Date(2026, 0, 10, 9)), E.streak([d(-2), d(-1)], new Date(2026, 0, 10, 9)), E.streak([d(-3), d(-2)], new Date(2026, 0, 10, 9)), E.streak(['20251231', '20260101'], new Date(2026, 0, 1, 23))];
+  });
+  ok(JSON.stringify(r) === '[2,1,2,0,2]', 'streak math (today+yesterday=2, gap resets, yesterday-only counts, month boundary): ' + JSON.stringify(r));
+  await st.ctx.close();
+
+  // slot dukungan + sponsor tampil saat config diisi
+  const c = await page({ width: 390, height: 844 }, { init: () => {
+    Object.defineProperty(window, 'TawarDong', { configurable: true, writable: true, value: {} });
+    const set = () => { if (window.TawarDong.config) { window.TawarDong.config.SUPPORT_URL = 'https://saweria.co/contoh'; window.TawarDong.config.SPONSOR = { name: 'Warung Contoh', line: '{barang} {harga}, Kak. Disponsori Warung Contoh.' }; } };
+    document.addEventListener('readystatechange', set); setTimeout(set, 0);
+  } });
+  await c.evaluate(() => { window.TawarDong.config.SUPPORT_URL = 'https://saweria.co/contoh'; window.TawarDong.config.SPONSOR = { name: 'Warung Contoh', line: '{barang} {harga}, Kak. Disponsori Warung Contoh.' }; });
+  await c.click('#btn-home').catch(() => {});
+  await c.evaluate(() => document.querySelector('#btn-free').click());
+  await c.evaluate(() => document.querySelector('#btn-home') && 0);
+  // kembali ke start lewat reload-free path: main 3 lapak cepat
+  for (let k = 0; k < 3; k++) { const g2 = await G(c); await setOffer(c, g2.st.ask); await c.click('#btn-tawar'); await waitIdle(c); await c.click('#btn-next'); }
+  ok(await c.isVisible('#support') && (await c.getAttribute('#support', 'href')) === 'https://saweria.co/contoh' && (await c.getAttribute('#support', 'rel')) === 'noopener', 'support link shown on result when configured');
+  ok((await noScroll(c)) === true, 'result with support link fits');
+  await c.screenshot({ path: `${SHOT}/v11-result-support.png` });
+  await c.click('#btn-home');
+  ok(await c.isVisible('#sponsor') && (await c.textContent('#sponsor')).includes('Warung Contoh'), 'sponsor line on start when configured');
+  ok(c.errors.length === 0, 'config slots: no console errors ' + c.errors.join(' | '));
+  await c.ctx.close();
+}
+
 // ---------------- 6. Ukuran file ----------------
 {
   const { statSync, readFileSync } = await import('node:fs');
   const size = statSync('index.html').size;
   ok(size < 250 * 1024, 'index.html under 250 KB (' + (size / 1024).toFixed(1) + ' KB)');
   const html = readFileSync('index.html', 'utf8');
-  ok(!/(src|href)=["']https?:/.test(html) && !/url\(https?:/.test(html), 'no external runtime requests in HTML');
+  ok(!/<script[^>]+src=/.test(html) && !/<img[^>]+src=["']https?:/.test(html) && !/rel=["']stylesheet/.test(html) && !/url\(https?:/.test(html), 'no external runtime requests in HTML');
 }
 
 await browser.close();

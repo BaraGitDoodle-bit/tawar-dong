@@ -292,7 +292,9 @@
     const rows = market.map((l, i) => {
       const st = states[i];
       return { name: l.item.name, seller: l.seller.name, p0: l.p0, paid: st.outcome === 'deal' ? st.paid : null,
-        outcome: st.outcome, overpaid: !!st.overpaid };
+        outcome: st.outcome, overpaid: !!st.overpaid, floor: l.floor,
+        pl: Math.max(0, st.patience | 0), pm: l.patienceMax, n: (st.offers || []).length,
+        last: st.offers && st.offers.length ? st.offers[st.offers.length - 1] : null };
     });
     const totalP0 = rows.reduce((a, r) => a + r.p0, 0);
     const saved = rows.reduce((a, r) => a + (r.paid != null ? r.p0 - r.paid : 0), 0);
@@ -308,6 +310,46 @@
     return { code: market[0].code, rows, totalP0, saved, paid, pct, fails, overpaid, title: t.title, blurb: t.blurb };
   }
 
+  // ---------- Bongkar modal ----------
+  function revealLine(row) {
+    if (row.paid != null) {
+      const d = row.paid - row.floor;
+      return d <= 0 ? `Modal dia ${rp(row.floor)}. Pas di modal. Pedagang cuma dapet capek.`
+        : `Modal dia ${rp(row.floor)}. Lo bayar ${rp(d)} di atas modal.`;
+    }
+    if (row.last == null) return `Modal dia ${rp(row.floor)}.`;
+    const k = row.floor - row.last;
+    return k > 0 ? `Modal dia ${rp(row.floor)}. Tawaran terakhir lo ${rp(row.last)}, kurang ${rp(k)}.`
+      : `Modal dia ${rp(row.floor)}. Tawaran lo udah cukup, sabarnya yang habis.`;
+  }
+
+  // ---------- Teks share tanpa bocoran harga ----------
+  function shareLines(sum, opt) {
+    const o = opt || {};
+    const out = ['Tawar Dong, ' + (o.label || sum.code)];
+    sum.rows.forEach((r, i) => {
+      const box = '\u25A0'.repeat(r.pl) + '\u25A1'.repeat(Math.max(0, r.pm - r.pl));
+      if (r.paid != null) out.push(`Lapak ${i + 1} ${box} deal, ${r.n}x nawar`);
+      else out.push(`Lapak ${i + 1} \u2715 ${r.outcome === 'kicked' ? 'diusir' : 'ditinggal'}`);
+    });
+    out.push(`Hemat ${sum.pct}%: ${sum.title}`);
+    if (o.streak >= 2) out.push(`Streak ${o.streak} hari`);
+    if (o.url) out.push('Kalahin gw: ' + o.url);
+    return out.join('\n');
+  }
+
+  // ---------- Streak harian ----------
+  function dayKey(d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function streak(dailyCodes, now) {
+    const set = new Set(dailyCodes.map(String));
+    const d = new Date(now ? now.getTime() : Date.now());
+    d.setHours(12, 0, 0, 0);
+    if (!set.has(String(dayKey(d)))) d.setDate(d.getDate() - 1);
+    let n = 0;
+    while (set.has(String(dayKey(d)))) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
   // ---------- Kode pasar ----------
   const isDaily = (c) => /^\d{8}$/.test(c);
   const isFree = (c) => /^B[A-HJ-NP-Z2-9]{5}$/.test(c);
@@ -315,7 +357,7 @@
 
   root.TawarDong = root.TawarDong || {};
   root.TawarDong.engine = {
-    hash32, rng, rp, r1000, SELLERS, ITEMS, LINES, makeMarket, startLapak, resolveOffer, walkAway, summarize,
+    hash32, rng, rp, r1000, revealLine, shareLines, streak, dayKey, SELLERS, ITEMS, LINES, makeMarket, startLapak, resolveOffer, walkAway, summarize,
     validCode, isDaily, isFree
   };
 })(typeof window !== 'undefined' ? window : globalThis);
